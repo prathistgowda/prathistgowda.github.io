@@ -24,3 +24,10 @@ for (const button of filters) {
     status.textContent = `Showing ${labels[selected]}.`;
   });
 }
+
+// Respect reduced-motion: swap animated demo GIFs for static previews.
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (const img of document.querySelectorAll('img[data-static-preview]')) {
+    img.src = img.dataset.staticPreview;
+  }
+}

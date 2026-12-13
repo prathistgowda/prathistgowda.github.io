@@ -90,7 +90,7 @@ test('modern accessible responsive design has no external dependencies', () => {
   assert.match(html, /rel="manifest" href="site\.webmanifest"/);
   assert.match(html, /"@type": "ProfilePage"/);
   assert.match(html, /"@type": "Person"/);
-  for (const file of ['favicon.svg', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'assets/og-card.jpg', 'assets/project-ajo.jpg', 'assets/project-identity.jpg', 'assets/project-xdm.jpg']) {
+  for (const file of ['favicon.svg', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'assets/og-card.jpg', 'assets/project-ajo.jpg', 'assets/project-identity.jpg', 'assets/project-xdm.jpg', 'assets/demo-ajo.gif', 'assets/demo-identity.gif', 'assets/demo-xdm.gif']) {
     assert.ok(fs.existsSync(path.join(root, file)), file);
   }
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
@@ -101,7 +101,8 @@ test('modern accessible responsive design has no external dependencies', () => {
   assert.equal(manifest.theme_color, '#040914');
   assert.ok(html.includes('https://github.com/users/prathistgowda/projects/1'));
   for (const key of ['ajo', 'identity', 'xdm']) {
-    assert.match(html, new RegExp(`assets/project-${key}\\.jpg`));
+    assert.match(html, new RegExp(`assets/demo-${key}\\.gif`));
+    assert.match(html, new RegExp(`data-static-preview="assets/project-${key}\\.jpg"`));
   }
   assert.equal((html.match(/class="project-preview"/g) || []).length, 3);
   assert.match(css, /\.project-preview img/);
