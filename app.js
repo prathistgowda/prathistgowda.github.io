@@ -4,10 +4,11 @@ const filters = [...document.querySelectorAll('.filter')];
 const cards = [...document.querySelectorAll('.project-card')];
 const status = document.getElementById('explorer-status');
 const labels = {
-  all: 'all 3 flagship systems',
+  all: 'all 4 flagship systems',
   ajo: 'the AJO execution system',
   identity: 'the identity system',
-  xdm: 'the XDM contract system'
+  xdm: 'the XDM contract system',
+  consent: 'the consent propagation and suppression proof system'
 };
 
 for (const button of filters) {

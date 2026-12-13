@@ -4,7 +4,7 @@
 [![Live Site](https://img.shields.io/badge/Live%20Site-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-2026 expert product-style portfolio: cropped speaking photo, dark premium bento layout, sticky glass navigation, proof metrics (**3 flagship systems · 29 flagship tests · 3 live demos · CI · v1.0.0 releases**), interactive project explorer, architecture flow **XDM → Identity → AJO → CJA**, and hot topics covering agentic governance, consent as live state, identity resolution, real-time decisioning, failure injection, and trusted measurement.
+2026 expert product-style portfolio: cropped speaking photo, dark premium bento layout, sticky glass navigation, proof metrics (**4 flagship systems · 44 flagship tests · 4 live demos · CI · v1.0.0 releases**), interactive project explorer, architecture flow **XDM → Identity → Consent → AJO → CJA**, and hot topics covering agentic governance, consent propagation/suppression proof, identity resolution, real-time decisioning, failure injection, and trusted measurement.
 
 Discovery layer: canonical URL, OpenGraph/Twitter cards with speaking photo, JSON-LD `ProfilePage`/`Person`, favicon, web manifest, `robots.txt`, and image sitemap. Project board: [AEP/AJO/CJA Flagship Portfolio](https://github.com/users/prathistgowda/projects/1).
 
@@ -15,6 +15,7 @@ Flagship synthetic tools:
 | [AJO Journey Failure Simulator](https://github.com/prathistgowda/ajo-journey-failure-simulator) | [Open](https://prathistgowda.github.io/ajo-journey-failure-simulator/) | Journey composition failure, consent, retries, volume, fallback |
 | [Identity Graph Breakpoint Simulator](https://github.com/prathistgowda/identity-graph-breakpoint-simulator) | [Open](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/) | Split profiles, wrong merges, merge policy, CJA inflation |
 | [XDM Ingestion Contract Validator](https://github.com/prathistgowda/xdm-ingestion-contract-validator) | [Open](https://prathistgowda.github.io/xdm-ingestion-contract-validator/) | identityMap, timestamp, consent, DULE, AJO/CJA readiness |
+| [Consent Propagation & Suppression Proof Engine](https://github.com/prathistgowda/consent-propagation-suppression-proof-engine) | [Open](https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/) | Opt-out during waits, idSpecific scope, propagation latency, pre-send gate, CJA suppression proof |
 
 ## Run locally
 

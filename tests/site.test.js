@@ -14,27 +14,28 @@ test('portfolio identifies Prathist and expert focus', () => {
 });
 
 test('hero proof metrics are accurate and specific', () => {
-  assert.match(html, /<strong>3<\/strong><span>flagship systems<\/span>/);
-  assert.match(html, /<strong>29<\/strong><span>flagship tests<\/span>/);
-  assert.match(html, /<strong>3<\/strong><span>live demos<\/span>/);
+  assert.match(html, /<strong>4<\/strong><span>flagship systems<\/span>/);
+  assert.match(html, /<strong>44<\/strong><span>flagship tests<\/span>/);
+  assert.match(html, /<strong>4<\/strong><span>live demos<\/span>/);
   assert.match(html, /CI<\/strong><span>on every repo<\/span>/);
   assert.match(html, /6 tests · CI/);
   assert.match(html, /10 tests · CI/);
   assert.match(html, /13 tests · CI/);
+  assert.match(html, /15 tests · CI/);
 });
 
-test('architecture flow is XDM identity AJO CJA', () => {
-  assert.match(html, /XDM → Identity → AJO → CJA/);
-  for (const label of ['XDM contract', 'Identity graph', 'AJO execution', 'CJA proof']) {
+test('architecture flow is XDM identity consent AJO CJA', () => {
+  assert.match(html, /XDM → Identity → Consent → AJO → CJA/);
+  for (const label of ['XDM contract', 'Identity graph', 'Consent proof', 'AJO execution', 'CJA proof']) {
     assert.ok(html.includes(label), label);
   }
 });
 
 test('interactive project explorer filters all flagship categories', () => {
-  for (const filter of ['all', 'ajo', 'identity', 'xdm']) {
+  for (const filter of ['all', 'ajo', 'identity', 'xdm', 'consent']) {
     assert.ok(html.includes(`data-filter="${filter}"`), filter);
   }
-  for (const category of ['ajo', 'identity', 'xdm']) {
+  for (const category of ['ajo', 'identity', 'xdm', 'consent']) {
     assert.ok(html.includes(`data-category="${category}"`), category);
   }
   assert.match(html, /aria-live="polite"/);
@@ -43,10 +44,10 @@ test('interactive project explorer filters all flagship categories', () => {
 });
 
 test('each flagship card has problem system evidence demo and repo', () => {
-  assert.equal((html.match(/<dt>Problem<\/dt>/g) || []).length, 3);
-  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 3);
-  assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 3);
-  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator']) {
+  assert.equal((html.match(/<dt>Problem<\/dt>/g) || []).length, 4);
+  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 4);
+  assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 4);
+  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine']) {
     assert.ok(html.includes(`https://prathistgowda.github.io/${repo}/`), repo + ' demo');
     assert.ok(html.includes(`https://github.com/prathistgowda/${repo}`), repo + ' repo');
   }
@@ -90,7 +91,7 @@ test('modern accessible responsive design has no external dependencies', () => {
   assert.match(html, /rel="manifest" href="site\.webmanifest"/);
   assert.match(html, /"@type": "ProfilePage"/);
   assert.match(html, /"@type": "Person"/);
-  for (const file of ['favicon.svg', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'assets/og-card.jpg', 'assets/project-ajo.jpg', 'assets/project-identity.jpg', 'assets/project-xdm.jpg', 'assets/demo-ajo.gif', 'assets/demo-identity.gif', 'assets/demo-xdm.gif']) {
+  for (const file of ['favicon.svg', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'assets/og-card.jpg', 'assets/project-ajo.jpg', 'assets/project-identity.jpg', 'assets/project-xdm.jpg', 'assets/project-consent.jpg', 'assets/demo-ajo.gif', 'assets/demo-identity.gif', 'assets/demo-xdm.gif', 'assets/demo-consent.gif']) {
     assert.ok(fs.existsSync(path.join(root, file)), file);
   }
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
@@ -100,13 +101,13 @@ test('modern accessible responsive design has no external dependencies', () => {
   assert.match(sitemap, /<loc>https:\/\/prathistgowda\.github\.io\/<\/loc>/);
   assert.equal(manifest.theme_color, '#040914');
   assert.ok(html.includes('https://github.com/users/prathistgowda/projects/1'));
-  for (const key of ['ajo', 'identity', 'xdm']) {
+  for (const key of ['ajo', 'identity', 'xdm', 'consent']) {
     assert.match(html, new RegExp(`assets/demo-${key}\\.gif`));
     assert.match(html, new RegExp(`data-static-preview="assets/project-${key}\\.jpg"`));
   }
-  assert.equal((html.match(/class="project-preview"/g) || []).length, 3);
+  assert.equal((html.match(/class="project-preview"/g) || []).length, 4);
   assert.match(css, /\.project-preview img/);
-  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator']) {
+  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine']) {
     assert.ok(html.includes(`https://github.com/prathistgowda/${repo}/releases/tag/v1.0.0`), repo + ' release');
   }
 });

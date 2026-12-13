@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prathist Gowda Ashwath Narayana — AJO / CJA / AEP Expert Portfolio</title>
-<meta name="description" content="2026 expert portfolio: Adobe Journey Optimizer failure injection, AEP identity graph breakpoints, XDM ingestion contracts, consent as live state, agentic governance, and trusted CJA measurement.">
+<meta name="description" content="2026 expert portfolio: Adobe Journey Optimizer failure injection, AEP identity graph breakpoints, XDM ingestion contracts, consent propagation and suppression proof, agentic governance, and trusted CJA measurement.">
 <meta name="author" content="Prathist Gowda Ashwath Narayana">
-<meta name="robots" content="index,follow,max-image-animated demo preview:large">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#040914">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Prathist Gowda Ashwath Narayana — AJO / CJA / AEP Portfolio">
 <meta property="og:title" content="Prathist Gowda Ashwath Narayana — AJO / CJA / AEP Expert Portfolio">
-<meta property="og:description" content="Journeys don’t fail at one node. They fail in composition. Inspectable flagship systems for AJO failure injection, AEP identity breakpoints, and XDM ingestion contracts.">
+<meta property="og:description" content="Journeys don’t fail at one node. They fail in composition. Inspectable flagship systems for AJO failure injection, AEP identity breakpoints, XDM ingestion contracts, and consent propagation/suppression proof.">
 <meta property="og:url" content="https://prathistgowda.github.io/">
 <meta property="og:image" content="https://prathistgowda.github.io/assets/og-card.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -28,7 +28,7 @@
 <meta property="profile:last_name" content="Ashwath Narayana">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prathist Gowda Ashwath Narayana — AJO / CJA / AEP Expert Portfolio">
-<meta name="twitter:description" content="3 flagship systems · 29 tests · live demos for AJO failure injection, identity graph breakpoints, and XDM ingestion contracts.">
+<meta name="twitter:description" content="4 flagship systems · 44 tests · live demos for AJO failure injection, identity graph breakpoints, XDM ingestion contracts, and consent propagation/suppression proof.">
 <meta name="twitter:image" content="https://prathistgowda.github.io/assets/og-card.jpg">
 <meta name="twitter:image:alt" content="Prathist Gowda Ashwath Narayana speaking with a microphone">
 <script type="application/ld+json">
@@ -97,15 +97,16 @@
       <figure class="hero-photo"><img src="assets/prathist-speaking.jpg" alt="Prathist Gowda Ashwath Narayana speaking with a microphone" width="900" height="1240" loading="eager" fetchpriority="high" decoding="async"><figcaption>Prathist Gowda Ashwath Narayana · AJO / CJA / AEP</figcaption></figure>
       <div class="panel-head"><span>PROOF, NOT CLAIMS</span><strong>Live systems</strong></div>
       <div class="metric-grid">
-        <div><strong>3</strong><span>flagship systems</span></div>
-        <div><strong>29</strong><span>flagship tests</span></div>
-        <div><strong>3</strong><span>live demos</span></div>
+        <div><strong>4</strong><span>flagship systems</span></div>
+        <div><strong>44</strong><span>flagship tests</span></div>
+        <div><strong>4</strong><span>live demos</span></div>
         <div><strong>CI</strong><span>on every repo</span></div>
       </div>
       <div class="signal-list">
         <p><span class="dot blue"></span>AJO publish / hold evidence</p>
         <p><span class="dot green"></span>Identity merge / split verdicts</p>
         <p><span class="dot amber"></span>XDM field-level contract findings</p>
+        <p><span class="dot violet"></span>Consent propagation / suppression proof</p>
       </div>
       <blockquote>Passing a canvas, payload parse, or profile lookup is not proof. Proof is identity, consent, timing, retries, volume, fallback, suppression, and measurement reconciled together.</blockquote>
     </aside>
@@ -114,14 +115,15 @@
   <section id="architecture" class="section" aria-labelledby="architecture-title">
     <div class="section-head">
       <p class="eyebrow">System architecture</p>
-      <h2 id="architecture-title">XDM → Identity → AJO → CJA</h2>
+      <h2 id="architecture-title">XDM → Identity → Consent → AJO → CJA</h2>
       <p>One evidence chain. A break upstream becomes a wrong send, a multiplied cap, a suppression miss, or an inflated person count downstream.</p>
     </div>
     <ol class="flow" aria-label="Adobe Experience Platform evidence flow">
       <li><span>01</span><strong>XDM contract</strong><p>Schema class, identityMap, timestamp, consent, DULE, drift, PII.</p><a href="https://prathistgowda.github.io/xdm-ingestion-contract-validator/">Validate →</a></li>
       <li><span>02</span><strong>Identity graph</strong><p>ECID, CRM, email hash, phone, loyalty, shared devices, merge policy.</p><a href="https://prathistgowda.github.io/identity-graph-breakpoint-simulator/">Resolve →</a></li>
-      <li><span>03</span><strong>AJO execution</strong><p>Waits, re-entrance, consent gates, custom actions, retries, capping.</p><a href="https://prathistgowda.github.io/ajo-journey-failure-simulator/">Stress-test →</a></li>
-      <li><span>04</span><strong>CJA proof</strong><p>Fallout, suppression evidence, attribution, person-count reconciliation.</p><a href="#expertise">Measure →</a></li>
+      <li><span>03</span><strong>Consent proof</strong><p>Profile vs idSpecific scope, propagation latency, pre-send gate, suppression identity.</p><a href="https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/">Suppress →</a></li>
+      <li><span>04</span><strong>AJO execution</strong><p>Waits, re-entrance, consent gates, custom actions, retries, capping.</p><a href="https://prathistgowda.github.io/ajo-journey-failure-simulator/">Stress-test →</a></li>
+      <li><span>05</span><strong>CJA proof</strong><p>Fallout, suppression evidence, attribution, person-count reconciliation.</p><a href="#expertise">Measure →</a></li>
     </ol>
   </section>
 
@@ -135,8 +137,9 @@
       <button type="button" class="filter" data-filter="ajo" aria-pressed="false">AJO execution</button>
       <button type="button" class="filter" data-filter="identity" aria-pressed="false">Identity</button>
       <button type="button" class="filter" data-filter="xdm" aria-pressed="false">XDM contract</button>
+      <button type="button" class="filter" data-filter="consent" aria-pressed="false">Consent proof</button>
     </div>
-    <p id="explorer-status" class="sr-only" aria-live="polite">Showing all 3 flagship systems.</p>
+    <p id="explorer-status" class="sr-only" aria-live="polite">Showing all 4 flagship systems.</p>
     <div class="bento" id="project-grid">
       <article class="project-card featured accent-blue" data-category="ajo">
         <figure class="project-preview"><img src="assets/demo-ajo.gif" data-static-preview="assets/project-ajo.jpg" alt="AJO Journey Failure Simulator animated demo preview: entry, consent-changing wait, custom-action timeout, publish or hold proof" width="960" height="540" loading="lazy" decoding="async"></figure>
@@ -174,6 +177,18 @@
         <ul class="chips"><li>identityMap</li><li>DULE</li><li>Datastream</li><li>Quarantine</li></ul>
         <div class="card-actions"><a class="primary-link" href="https://prathistgowda.github.io/xdm-ingestion-contract-validator/">Live demo ↗</a><a href="https://github.com/prathistgowda/xdm-ingestion-contract-validator">Repository ↗</a><a href="https://github.com/prathistgowda/xdm-ingestion-contract-validator/releases/tag/v1.0.0">v1.0.0 ↗</a></div>
       </article>
+      <article class="project-card accent-violet" data-category="consent">
+        <figure class="project-preview"><img src="assets/demo-consent.gif" data-static-preview="assets/project-consent.jpg" alt="Consent Propagation and Suppression Proof Engine animated demo preview: opt-out during an AJO wait, propagation timing, pre-send gate and CJA suppression proof" width="960" height="540" loading="lazy" decoding="async"></figure>
+        <div class="card-top"><span class="tag">Consent · Suppression Proof</span><span class="tests">15 tests · CI</span></div>
+        <h3>Consent Propagation &amp; Suppression Proof Engine</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Maya opts out while AJO is waiting. Entry eligibility was true, permission changed — does the journey suppress, send, or hold?</dd></div>
+          <div><dt>System</dt><dd>Deterministic model of profile vs idSpecific scope, wrong-fragment consent, merge-policy stale winner, propagation latency, pre-send gates, exit criteria, and fallback-channel bypass.</dd></div>
+          <div><dt>Evidence</dt><dd>Send/suppress/hold verdict, suppression-identity reconciliation, and CJA proof gaps across journey-step, message-feedback, tracking, and suppression evidence.</dd></div>
+        </dl>
+        <ul class="chips"><li>Consent scope</li><li>Propagation latency</li><li>Pre-send gate</li><li>CJA proof</li></ul>
+        <div class="card-actions"><a class="primary-link" href="https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/">Live demo ↗</a><a href="https://github.com/prathistgowda/consent-propagation-suppression-proof-engine">Repository ↗</a><a href="https://github.com/prathistgowda/consent-propagation-suppression-proof-engine/releases/tag/v1.0.0">v1.0.0 ↗</a></div>
+      </article>
     </div>
   </section>
 
@@ -181,7 +196,7 @@
     <div class="section-head"><p class="eyebrow">Hot in 2026</p><h2 id="hot-title">Where expert judgment<br>now matters most.</h2></div>
     <div class="hot-grid">
       <article class="hot-card wide"><span>01</span><h3>Agentic AI governance</h3><p>Human approval, escalation, contestability, and audit evidence when autonomous journeys decide, send, suppress, or hand off.</p></article>
-      <article class="hot-card"><span>02</span><h3>Consent as live state</h3><p>Entry eligibility is a snapshot. Permission changes during waits, branches, retries, and channel switches.</p></article>
+      <article class="hot-card"><span>02</span><h3>Consent as live state</h3><p>Entry eligibility is a snapshot. Permission changes during waits, branches, retries, and channel switches — suppression must be proved, not assumed.</p></article>
       <article class="hot-card"><span>03</span><h3>Identity resolution</h3><p>Graph linking is not merge policy. Split, wrong-merge, and stale-winner failures need separate proof.</p></article>
       <article class="hot-card"><span>04</span><h3>Real-time decisioning</h3><p>Offer and journey decisions under stale profile, ugly data, timeout-after-accept, and missing idempotency.</p></article>
       <article class="hot-card"><span>05</span><h3>Failure injection</h3><p>Production readiness beyond happy-path Test mode: volume, fallback, retries, capacity, observability.</p></article>
