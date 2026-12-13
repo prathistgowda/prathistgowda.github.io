@@ -19,7 +19,7 @@ Flagship synthetic tools:
 
 ## Earlier Adobe work
 
-Selected production context, not counted in the flagship systems/tests: **NEC Athletics CJA Reporting** (college-side CJA contributor; athletics-page data into CJA reports, KPIs, identity rules, and segments; reporting only, recreated figures illustrative/synthetic) and **Sagility Healthcare AEP/AJO** (AEP/AJO Developer; 300K+ healthcare profiles, HIPAA-aware data handling, Web SDK setup/testing/debugging, identity/consent-aware journeys; no client/confidential details).
+Selected production context, not counted in the flagship systems/tests: **NEC Athletics CJA Reporting · Apr–Jul 2023** (college-side CJA contributor; athletics-page data into CJA reports, KPIs, identity rules, and segments; reporting only, recreated figures illustrative/synthetic) and **Sagility Healthcare AEP/AJO · Jul 2023–May 2024** (AEP/AJO Developer; 300K+ healthcare profiles, HIPAA-aware data handling, Web SDK setup/testing/debugging, identity/consent-aware journeys; no client/confidential details).
 
 ## Run locally
 
