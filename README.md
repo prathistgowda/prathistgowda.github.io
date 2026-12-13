@@ -4,7 +4,9 @@
 [![Live Site](https://img.shields.io/badge/Live%20Site-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-Expert portfolio landing page connecting three flagship synthetic tools:
+2026 expert product-style portfolio: dark premium bento layout, sticky glass navigation, proof metrics (**3 flagship systems · 29 flagship tests · 3 live demos · CI**), interactive project explorer, architecture flow **XDM → Identity → AJO → CJA**, and hot topics covering agentic governance, consent as live state, identity resolution, real-time decisioning, failure injection, and trusted measurement.
+
+Flagship synthetic tools:
 
 | Project | Live demo | Focus |
 |---|---|---|
