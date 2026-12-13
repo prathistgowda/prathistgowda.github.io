@@ -1,0 +1,11 @@
+{
+  "name": "prathistgowda-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AJO/CJA/AEP expert portfolio for Prathist Gowda Ashwath Narayana",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 4173"
+  },
+  "license": "MIT"
+}

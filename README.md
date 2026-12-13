@@ -1,2 +1,26 @@
-# prathistgowda.github.io
-Portfolio of Prathist Gowda Ashwath Narayana — AJO/CJA/AEP Developer and Adobe Certified Expert. Flagship synthetic simulators for journey failures, identity graph breakpoints, and XDM ingestion contracts.
+# Prathist Gowda Ashwath Narayana — AJO / CJA / AEP Portfolio
+
+[![CI](https://github.com/prathistgowda/prathistgowda.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/prathistgowda/prathistgowda.github.io/actions/workflows/ci.yml)
+[![Live Site](https://img.shields.io/badge/Live%20Site-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+
+Expert portfolio landing page connecting three flagship synthetic tools:
+
+| Project | Live demo | Focus |
+|---|---|---|
+| [AJO Journey Failure Simulator](https://github.com/prathistgowda/ajo-journey-failure-simulator) | [Open](https://prathistgowda.github.io/ajo-journey-failure-simulator/) | Journey composition failure, consent, retries, volume, fallback |
+| [Identity Graph Breakpoint Simulator](https://github.com/prathistgowda/identity-graph-breakpoint-simulator) | [Open](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/) | Split profiles, wrong merges, merge policy, CJA inflation |
+| [XDM Ingestion Contract Validator](https://github.com/prathistgowda/xdm-ingestion-contract-validator) | [Open](https://prathistgowda.github.io/xdm-ingestion-contract-validator/) | identityMap, timestamp, consent, DULE, AJO/CJA readiness |
+
+## Run locally
+
+```bash
+npm test
+npm start
+```
+
+Open <http://localhost:4173>. No dependencies; responsive and accessible static HTML/CSS/JS.
+
+## Boundaries
+
+Synthetic examples only. No client code, customer data, confidential implementation details, fake metrics, testimonials, or client logos.
