@@ -17,6 +17,10 @@ Flagship synthetic tools:
 | [XDM Ingestion Contract Validator](https://github.com/prathistgowda/xdm-ingestion-contract-validator) | [Open](https://prathistgowda.github.io/xdm-ingestion-contract-validator/) | identityMap, timestamp, consent, DULE, AJO/CJA readiness |
 | [Consent Propagation & Suppression Proof Engine](https://github.com/prathistgowda/consent-propagation-suppression-proof-engine) | [Open](https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/) | Opt-out during waits, idSpecific scope, propagation latency, pre-send gate, CJA suppression proof |
 
+## Earlier Adobe work
+
+Selected production context, not counted in the flagship systems/tests: **NEC Athletics CJA Reporting** (college-side CJA contributor; athletics-page data into CJA reports, KPIs, identity rules, and segments; reporting only, recreated figures illustrative/synthetic) and **Sagility Healthcare AEP/AJO** (AEP/AJO Developer; 300K+ healthcare profiles, HIPAA-aware data handling, Web SDK setup/testing/debugging, identity/consent-aware journeys; no client/confidential details).
+
 ## Run locally
 
 ```bash

@@ -67,6 +67,17 @@ test('writing contact certifications and honesty are correct', () => {
   assert.match(html, /AD0-E606/);
   assert.match(html, /AD0-E604/);
   assert.doesNotMatch(html, /testimonial|trusted by|client logos/i);
+  // Earlier work is context only and must not inflate flagship proof
+  assert.match(html, /id="earlier-work"/);
+  assert.match(html, /Earlier Adobe work/);
+  assert.match(html, /NEC Athletics CJA Reporting/);
+  assert.match(html, /College-side contributor/);
+  assert.match(html, /https:\/\/athletics\.nec\.edu\//);
+  assert.match(html, /illustrative\/synthetic/);
+  assert.match(html, /Sagility Healthcare AEP\/AJO/);
+  assert.match(html, /300K\+ healthcare profiles/);
+  assert.match(html, /HIPAA-aware data handling/);
+  assert.match(html, /not counted in the flagship systems, live demos, or 44 flagship tests/);
 });
 
 test('modern accessible responsive design has no external dependencies', () => {
