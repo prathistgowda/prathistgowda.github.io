@@ -70,11 +70,37 @@ test('writing contact certifications and honesty are correct', () => {
 
 test('modern accessible responsive design has no external dependencies', () => {
   assert.match(html, /<html lang="en">/);
-  assert.match(html, /Skip to projects/);
+  assert.match(html, /Skip to main content/);
+  assert.match(html, /<main id="main" tabindex="-1">/);
+  assert.match(html, /<nav aria-label="Primary">/);
+  assert.match(html, /alt="Prathist Gowda Ashwath Narayana speaking with a microphone"/);
   assert.match(css, /backdrop-filter/);
   assert.match(css, /prefers-reduced-motion/);
+  assert.match(css, /forced-colors/);
   assert.match(css, /@media\(max-width:720px\)/);
-  assert.doesNotMatch(html, /<script src="https?:|<link[^>]+href="https?:/i);
+  assert.doesNotMatch(html, /<script src="https?:|<link rel="stylesheet" href="https?:/i);
   assert.ok(fs.existsSync(path.join(root, 'styles.css')));
   assert.ok(fs.existsSync(path.join(root, 'app.js')));
+  // SEO / social / discovery layer
+  assert.match(html, /rel="canonical" href="https:\/\/prathistgowda\.github\.io\/"/);
+  assert.match(html, /property="og:image" content="https:\/\/prathistgowda\.github\.io\/assets\/og-card\.jpg"/);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  assert.match(html, /name="theme-color" content="#040914"/);
+  assert.match(html, /rel="icon" href="favicon\.svg"/);
+  assert.match(html, /rel="manifest" href="site\.webmanifest"/);
+  assert.match(html, /"@type": "ProfilePage"/);
+  assert.match(html, /"@type": "Person"/);
+  for (const file of ['favicon.svg', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'assets/og-card.jpg']) {
+    assert.ok(fs.existsSync(path.join(root, file)), file);
+  }
+  const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'site.webmanifest'), 'utf8'));
+  assert.match(robots, /Sitemap: https:\/\/prathistgowda\.github\.io\/sitemap\.xml/);
+  assert.match(sitemap, /<loc>https:\/\/prathistgowda\.github\.io\/<\/loc>/);
+  assert.equal(manifest.theme_color, '#040914');
+  assert.ok(html.includes('https://github.com/users/prathistgowda/projects/1'));
+  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator']) {
+    assert.ok(html.includes(`https://github.com/prathistgowda/${repo}/releases/tag/v1.0.0`), repo + ' release');
+  }
 });

@@ -34,3 +34,14 @@ footer{padding:3rem 0 4rem;border-top:1px solid rgba(148,197,255,.13)}footer nav
 @media(max-width:720px){.nav{border-radius:24px;align-items:flex-start;flex-direction:column}.nav nav{justify-content:flex-start}.hero{padding-top:3.5rem}.bento,.flow,.hot-grid,.split,.matrix,.writing-card{grid-template-columns:1fr}.project-card.featured,.hot-card.wide{grid-column:auto}.row-head{display:block}.metric-grid{grid-template-columns:1fr 1fr}h1{font-size:clamp(2.8rem,15vw,4.5rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button:hover,.links a:hover,.project-card:hover{transform:none}.project-card{transition:none}}
 .hero-photo{margin:0 0 1.25rem;position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:#0b1220}.hero-photo img{display:block;width:100%;height:360px;object-fit:cover;object-position:center 28%}.hero-photo figcaption{position:absolute;left:1rem;right:1rem;bottom:1rem;padding:.65rem .8rem;border-radius:14px;background:rgba(3,8,20,.68);backdrop-filter:blur(14px);color:#fff;font-weight:800;font-size:.86rem}
+
+/* Audit hardening: accessibility, responsive, print */
+::selection{background:var(--blue);color:#04101f}
+main:focus{outline:none}
+.card-actions a{min-height:44px;display:inline-flex;align-items:center}
+.filter,.button,.links a,.nav nav a{min-height:44px}
+img{max-width:100%}
+@media(max-width:720px){.hero-photo img{height:320px}.nav{border-radius:28px}.nav nav a{padding:.55rem .65rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(forced-colors:active){.glass-card,.project-card,.hot-card,.flow li,.matrix article{border:1px solid CanvasText}.button.primary,.filter.active,.card-actions .primary-link{forced-color-adjust:none}}
+@media print{.nav,.ambient,.explorer,.actions,.ticker{display:none!important}body{background:#fff;color:#111}.glass-card,.project-card,.hot-card,.flow li,.matrix article{background:#fff;color:#111;box-shadow:none;border-color:#bbb}h1 em{color:#111}.lede,.section-head p,.muted,.project-card dd,.hot-card p,.matrix p,.fine{color:#333}a{color:#0645ad}}

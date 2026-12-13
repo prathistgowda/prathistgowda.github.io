@@ -4,7 +4,9 @@
 [![Live Site](https://img.shields.io/badge/Live%20Site-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-2026 expert product-style portfolio: dark premium bento layout, sticky glass navigation, proof metrics (**3 flagship systems · 29 flagship tests · 3 live demos · CI**), interactive project explorer, architecture flow **XDM → Identity → AJO → CJA**, and hot topics covering agentic governance, consent as live state, identity resolution, real-time decisioning, failure injection, and trusted measurement.
+2026 expert product-style portfolio: cropped speaking photo, dark premium bento layout, sticky glass navigation, proof metrics (**3 flagship systems · 29 flagship tests · 3 live demos · CI · v1.0.0 releases**), interactive project explorer, architecture flow **XDM → Identity → AJO → CJA**, and hot topics covering agentic governance, consent as live state, identity resolution, real-time decisioning, failure injection, and trusted measurement.
+
+Discovery layer: canonical URL, OpenGraph/Twitter cards with speaking photo, JSON-LD `ProfilePage`/`Person`, favicon, web manifest, `robots.txt`, and image sitemap. Project board: [AEP/AJO/CJA Flagship Portfolio](https://github.com/users/prathistgowda/projects/1).
 
 Flagship synthetic tools:
 
