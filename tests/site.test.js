@@ -14,14 +14,17 @@ test('portfolio identifies Prathist and expert focus', () => {
 });
 
 test('hero proof metrics are accurate and specific', () => {
-  assert.match(html, /<strong>4<\/strong><span>flagship systems<\/span>/);
-  assert.match(html, /<strong>44<\/strong><span>flagship tests<\/span>/);
-  assert.match(html, /<strong>4<\/strong><span>live demos<\/span>/);
+  assert.match(html, /<strong>6<\/strong><span>flagship systems<\/span>/);
+  assert.match(html, /<strong>73<\/strong><span>flagship tests<\/span>/);
+  assert.match(html, /<strong>6<\/strong><span>live demos<\/span>/);
   assert.match(html, /CI<\/strong><span>on every repo<\/span>/);
   assert.match(html, /6 tests · CI/);
   assert.match(html, /10 tests · CI/);
   assert.match(html, /13 tests · CI/);
   assert.match(html, /15 tests · CI/);
+  assert.match(html, /14 tests · CI/);
+  // 6 + 10 + 13 + 15 + 15 + 14 = 73 flagship tests across 6 systems / 6 demos
+  assert.match(html, /6 flagship systems · 73 tests · 6 live demos/);
 });
 
 test('architecture flow is XDM identity consent AJO CJA', () => {
@@ -32,10 +35,10 @@ test('architecture flow is XDM identity consent AJO CJA', () => {
 });
 
 test('interactive project explorer filters all flagship categories', () => {
-  for (const filter of ['all', 'ajo', 'identity', 'xdm', 'consent']) {
+  for (const filter of ['all', 'ajo', 'identity', 'xdm', 'consent', 'case-studies', 'cja', 'healthcare']) {
     assert.ok(html.includes(`data-filter="${filter}"`), filter);
   }
-  for (const category of ['ajo', 'identity', 'xdm', 'consent']) {
+  for (const category of ['ajo', 'identity', 'xdm', 'consent', 'case-studies cja', 'case-studies healthcare']) {
     assert.ok(html.includes(`data-category="${category}"`), category);
   }
   assert.match(html, /aria-live="polite"/);
@@ -44,10 +47,10 @@ test('interactive project explorer filters all flagship categories', () => {
 });
 
 test('each flagship card has problem system evidence demo and repo', () => {
-  assert.equal((html.match(/<dt>Problem<\/dt>/g) || []).length, 4);
-  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 4);
-  assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 4);
-  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine']) {
+  assert.equal((html.match(/<dt>Problem<\/dt>/g) || []).length, 6);
+  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 6);
+  assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 6);
+  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness']) {
     assert.ok(html.includes(`https://prathistgowda.github.io/${repo}/`), repo + ' demo');
     assert.ok(html.includes(`https://github.com/prathistgowda/${repo}`), repo + ' repo');
   }
@@ -67,17 +70,17 @@ test('writing contact certifications and honesty are correct', () => {
   assert.match(html, /AD0-E606/);
   assert.match(html, /AD0-E604/);
   assert.doesNotMatch(html, /testimonial|trusted by|client logos/i);
-  // Earlier work is context only and must not inflate flagship proof
-  assert.match(html, /id="earlier-work"/);
-  assert.match(html, /Earlier Adobe work/);
-  assert.match(html, /NEC Athletics CJA Reporting/);
-  assert.match(html, /College-side contributor/);
+  // NEC + Sagility are dated case-study flagships inside the explorer, not a separate earlier-work section
+  assert.doesNotMatch(html, /id="earlier-work"|Earlier Adobe work|not counted in the flagship/);
+  assert.match(html, /NEC Athletics CJA Journey Analytics · Apr–Jul 2023/);
+  assert.match(html, /college-side CJA reporting/);
   assert.match(html, /https:\/\/athletics\.nec\.edu\//);
-  assert.match(html, /illustrative\/synthetic/);
-  assert.match(html, /Sagility Healthcare AEP\/AJO/);
+  assert.match(html, /illustrative\/synthetic, not official NEC data/);
+  assert.match(html, /Sagility Healthcare AEP\/AJO Readiness · Jul 2023–May 2024/);
   assert.match(html, /300K\+ healthcare profiles/);
   assert.match(html, /HIPAA-aware data handling/);
-  assert.match(html, /not counted in the flagship systems, live demos, or 44 flagship tests/);
+  assert.match(html, /no client, PHI, or confidential details/);
+  assert.match(html, /Four undated expert systems plus two dated case-study flagships/);
 });
 
 test('modern accessible responsive design has no external dependencies', () => {
@@ -102,7 +105,7 @@ test('modern accessible responsive design has no external dependencies', () => {
   assert.match(html, /rel="manifest" href="site\.webmanifest"/);
   assert.match(html, /"@type": "ProfilePage"/);
   assert.match(html, /"@type": "Person"/);
-  for (const file of ['favicon.svg', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'assets/og-card.jpg', 'assets/project-ajo.jpg', 'assets/project-identity.jpg', 'assets/project-xdm.jpg', 'assets/project-consent.jpg', 'assets/demo-ajo.gif', 'assets/demo-identity.gif', 'assets/demo-xdm.gif', 'assets/demo-consent.gif']) {
+  for (const file of ['favicon.svg', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'assets/og-card.jpg', 'assets/project-ajo.jpg', 'assets/project-identity.jpg', 'assets/project-xdm.jpg', 'assets/project-consent.jpg', 'assets/project-nec.jpg', 'assets/project-sagility.jpg', 'assets/demo-ajo.gif', 'assets/demo-identity.gif', 'assets/demo-xdm.gif', 'assets/demo-consent.gif', 'assets/demo-nec.gif', 'assets/demo-sagility.gif']) {
     assert.ok(fs.existsSync(path.join(root, file)), file);
   }
   const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
@@ -112,13 +115,13 @@ test('modern accessible responsive design has no external dependencies', () => {
   assert.match(sitemap, /<loc>https:\/\/prathistgowda\.github\.io\/<\/loc>/);
   assert.equal(manifest.theme_color, '#040914');
   assert.ok(html.includes('https://github.com/users/prathistgowda/projects/1'));
-  for (const key of ['ajo', 'identity', 'xdm', 'consent']) {
+  for (const key of ['ajo', 'identity', 'xdm', 'consent', 'nec', 'sagility']) {
     assert.match(html, new RegExp(`assets/demo-${key}\\.gif`));
     assert.match(html, new RegExp(`data-static-preview="assets/project-${key}\\.jpg"`));
   }
-  assert.equal((html.match(/class="project-preview"/g) || []).length, 4);
+  assert.equal((html.match(/class="project-preview"/g) || []).length, 6);
   assert.match(css, /\.project-preview img/);
-  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine']) {
+  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness']) {
     assert.ok(html.includes(`https://github.com/prathistgowda/${repo}/releases/tag/v1.0.0`), repo + ' release');
   }
 });

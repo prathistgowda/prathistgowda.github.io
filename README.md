@@ -4,7 +4,7 @@
 [![Live Site](https://img.shields.io/badge/Live%20Site-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-2026 expert product-style portfolio: cropped speaking photo, dark premium bento layout, sticky glass navigation, proof metrics (**4 flagship systems · 44 flagship tests · 4 live demos · CI · v1.0.0 releases**), interactive project explorer, architecture flow **XDM → Identity → Consent → AJO → CJA**, and hot topics covering agentic governance, consent propagation/suppression proof, identity resolution, real-time decisioning, failure injection, and trusted measurement.
+2026 expert product-style portfolio: cropped speaking photo, dark premium bento layout, sticky glass navigation, proof metrics (**6 flagship systems · 73 flagship tests · 6 live demos · CI · v1.0.0 releases**), interactive project explorer (including Case studies / CJA / Healthcare filters), architecture flow **XDM → Identity → Consent → AJO → CJA**, and hot topics covering agentic governance, consent propagation/suppression proof, identity resolution, real-time decisioning, failure injection, and trusted measurement. Four flagships are undated expert systems; two are dated case-study flagships.
 
 Discovery layer: canonical URL, OpenGraph/Twitter cards with speaking photo, JSON-LD `ProfilePage`/`Person`, favicon, web manifest, `robots.txt`, and image sitemap. Project board: [AEP/AJO/CJA Flagship Portfolio](https://github.com/users/prathistgowda/projects/1).
 
@@ -16,10 +16,8 @@ Flagship synthetic tools:
 | [Identity Graph Breakpoint Simulator](https://github.com/prathistgowda/identity-graph-breakpoint-simulator) | [Open](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/) | Split profiles, wrong merges, merge policy, CJA inflation |
 | [XDM Ingestion Contract Validator](https://github.com/prathistgowda/xdm-ingestion-contract-validator) | [Open](https://prathistgowda.github.io/xdm-ingestion-contract-validator/) | identityMap, timestamp, consent, DULE, AJO/CJA readiness |
 | [Consent Propagation & Suppression Proof Engine](https://github.com/prathistgowda/consent-propagation-suppression-proof-engine) | [Open](https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/) | Opt-out during waits, idSpecific scope, propagation latency, pre-send gate, CJA suppression proof |
-
-## Earlier Adobe work
-
-Selected production context, not counted in the flagship systems/tests: **NEC Athletics CJA Reporting · Apr–Jul 2023** (college-side CJA contributor; athletics-page data into CJA reports, KPIs, identity rules, and segments; reporting only, recreated figures illustrative/synthetic) and **Sagility Healthcare AEP/AJO · Jul 2023–May 2024** (AEP/AJO Developer; 300K+ healthcare profiles, HIPAA-aware data handling, Web SDK setup/testing/debugging, identity/consent-aware journeys; no client/confidential details).
+| [NEC Athletics CJA Journey Analytics · Apr–Jul 2023](https://github.com/prathistgowda/nec-athletics-cja-journey-analytics) | [Open](https://prathistgowda.github.io/nec-athletics-cja-journey-analytics/) | Dated case-study flagship: college-side CJA reporting, cross-domain identity, fallout/waterfall/cohort, attribution; figures illustrative/synthetic, not official NEC data |
+| [Sagility Healthcare AEP/AJO Readiness · Jul 2023–May 2024](https://github.com/prathistgowda/sagility-healthcare-aep-ajo-readiness) | [Open](https://prathistgowda.github.io/sagility-healthcare-aep-ajo-readiness/) | Dated case-study flagship: 300K+ healthcare profiles, HIPAA-aware handling, Web SDK, identity/consent/DULE, suppression, CJA proof; employer named only, no client/PHI/confidential details |
 
 ## Run locally
 
