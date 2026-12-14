@@ -13,7 +13,7 @@ test('portfolio identifies Prathist and expert focus', () => {
   assert.match(html, /Adobe Certified Expert/);
 });
 
-test('hero proof metrics are accurate and specific', () => {
+test('hero evidence metrics are accurate and specific', () => {
   assert.match(html, /<strong>6<\/strong><span>flagship systems<\/span>/);
   assert.match(html, /<strong>73<\/strong><span>flagship tests<\/span>/);
   assert.match(html, /<strong>6<\/strong><span>live demos<\/span>/);
@@ -56,7 +56,7 @@ test('each flagship card has problem system evidence demo and repo', () => {
   }
 });
 
-test('hot 2026 expert topics are present', () => {
+test('current-focus expert topics are present', () => {
   for (const topic of ['Agentic AI governance', 'Consent as live state', 'Identity resolution', 'Real-time decisioning', 'Failure injection', 'Trusted measurement']) {
     assert.ok(html.includes(topic), topic);
   }
@@ -77,11 +77,11 @@ test('writing contact certifications and honesty are correct', () => {
   assert.match(html, /https:\/\/athletics\.nec\.edu\//);
   assert.match(html, /illustrative\/synthetic, not official NEC data/);
   assert.match(html, /Sagility Healthcare AEP\/AJO Readiness · Jul 2023–May 2024/);
-  assert.match(html, /300K\+ healthcare profiles/);
+  assert.match(html, /illustrative 300K\+ healthcare-profile scale/);
   assert.match(html, /HIPAA-aware data handling/);
   assert.match(html, /no client, PHI, or confidential details/);
-  assert.match(html, /Four Credit One Bank project expert systems \(started Aug 2024\) plus two dated case-study flagships/);
-  assert.match(html, /Expert patterns from project work that helped the organization; synthetic system, no client data\/official endorsement/);
+  assert.match(html, /Four systems grounded in Credit One Bank project work \(project started Aug 2024\) plus two dated case-study flagships/);
+  assert.match(html, /simulators themselves were not used in those projects; no client data\/official endorsement/);
 });
 
 test('modern accessible responsive design has no external dependencies', () => {
