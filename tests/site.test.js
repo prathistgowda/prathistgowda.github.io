@@ -80,7 +80,8 @@ test('writing contact certifications and honesty are correct', () => {
   assert.match(html, /300K\+ healthcare profiles/);
   assert.match(html, /HIPAA-aware data handling/);
   assert.match(html, /no client, PHI, or confidential details/);
-  assert.match(html, /Four Credit One Bank expert systems \(Aug 2024\) plus two dated case-study flagships/);
+  assert.match(html, /Four Credit One Bank project expert systems \(started Aug 2024\) plus two dated case-study flagships/);
+  assert.match(html, /Expert patterns from project work that helped the organization; synthetic system, no client data\/official endorsement/);
 });
 
 test('modern accessible responsive design has no external dependencies', () => {
