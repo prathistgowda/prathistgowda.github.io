@@ -4,7 +4,7 @@ const filters = [...document.querySelectorAll('.filter')];
 const cards = [...document.querySelectorAll('.project-card')];
 const status = document.getElementById('explorer-status');
 const labels = {
-  all: 'all 6 flagship systems',
+  all: 'all 7 flagship systems',
   ajo: 'the AJO execution system',
   identity: 'the identity system',
   xdm: 'the XDM contract system',
