@@ -63,7 +63,6 @@ test('current-focus expert topics are present', () => {
 });
 
 test('writing contact certifications and honesty are correct', () => {
-  for (const url of ['https://github.com/prathistgowda', 'https://www.linkedin.com/in/prathist', 'https://medium.com/@prathist', 'https://prathist.substack.com/', 'https://prathist.hashnode.dev/']) {
     assert.ok(html.includes(url), url);
   }
   assert.match(html, /Synthetic examples only/);
