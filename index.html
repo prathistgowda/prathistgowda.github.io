@@ -131,7 +131,7 @@
   <section id="projects" class="section" aria-labelledby="projects-title">
     <div class="section-head row-head">
       <div><p class="eyebrow">Flagship systems</p><h2 id="projects-title">Expert problems,<br>made inspectable.</h2></div>
-      <p>SFMC custom-action sendoff migration to native AJO, four systems grounded in Credit One Bank project work (project started Aug 2024), plus two dated case-study flagships — NEC CJA (Apr–Jul 2023) and Sagility healthcare AEP/AJO (Jul 2023–May 2024). Synthetic systems rebuilt from project patterns — the simulators themselves were not used in those projects; no client data/official endorsement. Deterministic synthetic tools with severity-ranked findings, fixes, evidence tables, copyable reports, and JSON export. Filter by system layer.</p>
+      <p>SFMC custom-action sendoff migration to native AJO, four systems grounded in bank project work (project started Aug 2024), plus two dated case-study flagships — NEC CJA (Apr–Jul 2023) and Sagility healthcare AEP/AJO (Jul 2023–May 2024). Synthetic systems rebuilt from project patterns — the simulators themselves were not used in those projects; no client data/official endorsement. Deterministic synthetic tools with severity-ranked findings, fixes, evidence tables, copyable reports, and JSON export. Filter by system layer.</p>
     </div>
     <div class="explorer" role="group" aria-label="Filter flagship projects">
       <button type="button" class="filter active" data-filter="all" aria-pressed="true">All systems</button>
@@ -160,7 +160,7 @@
       <article class="project-card accent-blue" data-category="ajo">
         <figure class="project-preview"><img src="assets/demo-ajo.gif" data-static-preview="assets/project-ajo.jpg" alt="AJO Journey Failure Simulator animated demo preview: entry, consent-changing wait, custom-action timeout, publish or hold proof" width="960" height="540" loading="lazy" decoding="async"></figure>
         <div class="card-top"><span class="tag">Adobe Journey Optimizer</span><span class="tests">6 tests · CI</span></div>
-        <h3>AJO Journey Failure Simulator · Credit One Bank project · Started Aug 2024</h3>
+        <h3>AJO Journey Failure Simulator · Bank project · Started Aug 2024</h3>
         <dl>
           <div><dt>Problem</dt><dd>Journey passes testing, then identity shifts, consent revokes during a wait, a duplicate re-enters, and a custom action times out after accept.</dd></div>
           <div><dt>System</dt><dd>Failure-injection engine for re-entrance, stale profile, capping timing, endpoint saturation, ugly data, fallback, and observability gaps.</dd></div>
@@ -172,7 +172,7 @@
       <article class="project-card accent-green" data-category="identity">
         <figure class="project-preview"><img src="assets/demo-identity.gif" data-static-preview="assets/project-identity.jpg" alt="Identity Graph Breakpoint Simulator animated demo preview: ECID, CRM, email, phone and loyalty fragments around Maya" width="960" height="540" loading="lazy" decoding="async"></figure>
         <div class="card-top"><span class="tag">AEP Identity</span><span class="tests">10 tests · CI</span></div>
-        <h3>Identity Graph Breakpoint Simulator · Credit One Bank project · Started Aug 2024</h3>
+        <h3>Identity Graph Breakpoint Simulator · Bank project · Started Aug 2024</h3>
         <dl>
           <div><dt>Problem</dt><dd>One customer becomes three profiles; two people wrong-merge on a shared device; consent lands on the wrong fragment.</dd></div>
           <div><dt>System</dt><dd>Graph model across ECID, CRM ID, email hash, phone, loyalty ID, namespace priority, linking rules, and merge policy.</dd></div>
@@ -184,7 +184,7 @@
       <article class="project-card accent-amber" data-category="xdm">
         <figure class="project-preview"><img src="assets/demo-xdm.gif" data-static-preview="assets/project-xdm.jpg" alt="XDM Ingestion Contract Validator animated demo preview: identityMap, timestamp, consent, DULE and PII field checks" width="960" height="540" loading="lazy" decoding="async"></figure>
         <div class="card-top"><span class="tag">XDM Data Contract</span><span class="tests">13 tests · CI</span></div>
-        <h3>XDM Ingestion Contract Validator · Credit One Bank project · Started Aug 2024</h3>
+        <h3>XDM Ingestion Contract Validator · Bank project · Started Aug 2024</h3>
         <dl>
           <div><dt>Problem</dt><dd>Payload parses, but profile doesn’t attach, AJO doesn’t trigger, consent doesn’t hold, or CJA counts it twice.</dd></div>
           <div><dt>System</dt><dd>Contract validator for identityMap, timestamp, eventType, consent, DULE, type/enum drift, tenant fields, duplicate _id, and PII leakage.</dd></div>
@@ -196,7 +196,7 @@
       <article class="project-card accent-violet" data-category="consent">
         <figure class="project-preview"><img src="assets/demo-consent.gif" data-static-preview="assets/project-consent.jpg" alt="Consent Propagation and Suppression Proof Engine animated demo preview: opt-out during an AJO wait, propagation timing, pre-send gate and CJA suppression proof" width="960" height="540" loading="lazy" decoding="async"></figure>
         <div class="card-top"><span class="tag">Consent · Suppression Proof</span><span class="tests">15 tests · CI</span></div>
-        <h3>Consent Propagation &amp; Suppression Proof Engine · Credit One Bank project · Started Aug 2024</h3>
+        <h3>Consent Propagation &amp; Suppression Proof Engine · Bank project · Started Aug 2024</h3>
         <dl>
           <div><dt>Problem</dt><dd>Maya opts out while AJO is waiting. Entry eligibility was true, permission changed — does the journey suppress, send, or hold?</dd></div>
           <div><dt>System</dt><dd>Deterministic model of profile vs idSpecific scope, wrong-fragment consent, merge-policy stale winner, propagation latency, pre-send gates, exit criteria, and fallback-channel bypass.</dd></div>
