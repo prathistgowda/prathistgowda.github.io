@@ -36,3 +36,9 @@ Synthetic examples only. No client code, customer data, confidential implementat
 ## Expert standard
 
 Every flagship states decision, failure seam, proof to demand, and hold/rollback trigger (7 flagship systems · 79 tests · 6 live demos). No client names; financial-services journey work is described generically (Aug 2024–Nov 2026), NEC Apr–Jul 2023 and Sagility Jul 2023–May 2024 keep their dates.
+
+## Resume skill mapping
+
+Portfolio proof layer for the resume: AJO/CJA/AEP systems, certifications (AD0-E606, AD0-E604, Real-Time CDP Collaboration, PMI CJA, PMI & LI Adobe Analytics), MS Computer Information Systems (New England College) and BE Electronics & Communication Engineering (VTU).
+
+No client name or client data is published here; examples are synthetic and labelled.
