@@ -73,6 +73,9 @@ test('writing contact certifications and honesty are correct', () => {
   assert.match(html, /Synthetic examples only/);
   assert.match(html, /AD0-E606/);
   assert.match(html, /AD0-E604/);
+  assert.match(html, /PMI Authorized/);
+  assert.match(html, /PMI &amp; LI Authorized/);
+  assert.match(html, /Adobe Analytics \/ Launch \/ Campaign Classic/);
   assert.doesNotMatch(html, /testimonial|trusted by|client logos/i);
   // NEC + Sagility are dated case-study flagships inside the explorer, not a separate earlier-work section
   assert.doesNotMatch(html, /id="earlier-work"|Earlier Adobe work|not counted in the flagship/);
