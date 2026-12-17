@@ -64,7 +64,7 @@ test('each flagship card has problem system evidence demo and repo', () => {
 test('projects are grouped inside companies in correct date order', () => {
   const companies = [...html.matchAll(/data-company="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(companies, ['credit-one-bank', 'sagility', 'new-england-college', 'rippling', 'altumind']);
-  for (const head of ['Credit One Bank', 'Aug 2024–Nov 2026', 'Sagility', 'Jul 2023–May 2024', 'New England College', 'Apr–Jul 2023', 'Rippling', 'Jan 2021–Jul 2022', 'Altumind', 'Jan 2020–Jan 2021']) {
+  for (const head of ['Credit One Bank', 'Aug 2024–Present', 'Sagility', 'Jul 2023–May 2024', 'New England College', 'Apr–Jul 2023', 'Rippling', 'Jan 2021–Jul 2022', 'Altumind', 'Jan 2020–Jan 2021']) {
     assert.ok(html.includes(head), head);
   }
   // Sagility (Jul 2023–May 2024) comes before NEC (Apr–Jul 2023); Rippling holds both its projects

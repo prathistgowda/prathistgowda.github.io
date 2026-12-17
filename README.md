@@ -4,13 +4,13 @@
 [![Live Site](https://img.shields.io/badge/Live%20Site-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-Portfolio site: speaking photo, dark bento layout, sticky glass navigation, inspectable evidence (**11 flagship systems · 127 flagship tests · 10 live demos · CI**), interactive project explorer (including Case studies / CJA / Healthcare filters), architecture flow **XDM → Identity → Consent → AJO → CJA**, and current-focus topics covering agentic governance, consent propagation/suppression proof, identity resolution, real-time decisioning, failure injection, and trusted measurement. Projects are grouped inside the company where the work happened, newest first: Credit One Bank (Aug 2024–Nov 2026), Sagility (Jul 2023–May 2024), New England College (Apr–Jul 2023), Rippling (Jan 2021–Jul 2022), and Altumind (Jan 2020–Jan 2021) — each year-appropriate to its role. Synthetic systems rebuilt from project patterns — the simulators themselves were not used in those projects; no client data/official endorsement.
+Portfolio site: speaking photo, dark bento layout, sticky glass navigation, inspectable evidence (**11 flagship systems · 127 flagship tests · 10 live demos · CI**), interactive project explorer (including Case studies / CJA / Healthcare filters), architecture flow **XDM → Identity → Consent → AJO → CJA**, and current-focus topics covering agentic governance, consent propagation/suppression proof, identity resolution, real-time decisioning, failure injection, and trusted measurement. Projects are grouped inside the company where the work happened, newest first: Credit One Bank (Aug 2024–Present), Sagility (Jul 2023–May 2024), New England College (Apr–Jul 2023), Rippling (Jan 2021–Jul 2022), and Altumind (Jan 2020–Jan 2021) — each year-appropriate to its role. Synthetic systems rebuilt from project patterns — the simulators themselves were not used in those projects; no client data/official endorsement.
 
 Discovery layer: canonical URL, OpenGraph/Twitter cards with speaking photo, JSON-LD `ProfilePage`/`Person`, favicon, web manifest, `robots.txt`, and image sitemap. Project board: [AEP/AJO/CJA Flagship Portfolio](https://github.com/users/prathistgowda/projects/1).
 
 Flagship synthetic tools, grouped by company:
 
-### Credit One Bank · Aug 2024–Nov 2026
+### Credit One Bank · Aug 2024–Present
 
 | Project | Live demo | Focus |
 |---|---|---|
@@ -62,7 +62,7 @@ Synthetic examples only. Companies are named as project context only; no client 
 
 ## Expert standard
 
-Every flagship states decision, failure seam, proof to demand, and hold/rollback trigger (11 flagship systems · 127 tests · 10 live demos). Projects stay inside their company and role dates: Credit One Bank (Aug 2024–Nov 2026), Sagility, NEC, Rippling and Altumind; no later-era features are attributed to earlier roles.
+Every flagship states decision, failure seam, proof to demand, and hold/rollback trigger (11 flagship systems · 127 tests · 10 live demos). Projects stay inside their company and role dates: Credit One Bank (Aug 2024–Present), Sagility, NEC, Rippling and Altumind; no later-era features are attributed to earlier roles.
 
 ## Resume skill mapping
 
