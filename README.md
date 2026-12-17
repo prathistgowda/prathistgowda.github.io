@@ -4,7 +4,7 @@
 [![Live Site](https://img.shields.io/badge/Live%20Site-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-Portfolio site: speaking photo, dark bento layout, sticky glass navigation, inspectable evidence (**7 flagship systems · 79 flagship tests · 6 live demos · CI · v1.0.0 releases**), interactive project explorer (including Case studies / CJA / Healthcare filters), architecture flow **XDM → Identity → Consent → AJO → CJA**, and current-focus topics covering agentic governance, consent propagation/suppression proof, identity resolution, real-time decisioning, failure injection, and trusted measurement. SFMC sendoff migration flagship plus four flagships grounded in bank project work (project started Aug 2024); two are dated case-study flagships (NEC Apr–Jul 2023, Sagility Jul 2023–May 2024). Synthetic systems rebuilt from project patterns — the simulators themselves were not used in those projects; no client data/official endorsement.
+Portfolio site: speaking photo, dark bento layout, sticky glass navigation, inspectable evidence (**7 flagship systems · 79 flagship tests · 6 live demos · CI · v1.0.0 releases**), interactive project explorer (including Case studies / CJA / Healthcare filters), architecture flow **XDM → Identity → Consent → AJO → CJA**, and current-focus topics covering agentic governance, consent propagation/suppression proof, identity resolution, real-time decisioning, failure injection, and trusted measurement. SFMC sendoff migration flagship plus four flagships grounded in financial-services journey work (Aug 2024–Nov 2026); two are dated case-study flagships (NEC Apr–Jul 2023, Sagility Jul 2023–May 2024). Synthetic systems rebuilt from project patterns — the simulators themselves were not used in those projects; no client data/official endorsement.
 
 Discovery layer: canonical URL, OpenGraph/Twitter cards with speaking photo, JSON-LD `ProfilePage`/`Person`, favicon, web manifest, `robots.txt`, and image sitemap. Project board: [AEP/AJO/CJA Flagship Portfolio](https://github.com/users/prathistgowda/projects/1).
 
@@ -31,3 +31,8 @@ Open <http://localhost:4173>. No dependencies; responsive and accessible static 
 ## Boundaries
 
 Synthetic examples only. No client code, customer data, confidential implementation details, fake metrics, testimonials, or client logos.
+
+
+## Expert standard
+
+Every flagship states decision, failure seam, proof to demand, and hold/rollback trigger (7 flagship systems · 79 tests · 6 live demos). No client names; financial-services journey work is described generically (Aug 2024–Nov 2026), NEC Apr–Jul 2023 and Sagility Jul 2023–May 2024 keep their dates.

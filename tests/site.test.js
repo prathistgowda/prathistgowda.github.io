@@ -48,7 +48,11 @@ test('interactive project explorer filters all flagship categories', () => {
 
 test('each flagship card has problem system evidence demo and repo', () => {
   assert.equal((html.match(/<dt>Problem<\/dt>/g) || []).length, 7);
-  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 6);
+  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 7);
+  assert.match(html, /Deterministic reconciliation proof engine/);
+  assert.match(html, /sfmc-to-ajo-migration-proof/);
+  assert.match(html, /Expert standard/);
+  assert.doesNotMatch(html, /Credit One|Hashnode|hashnode/);
   assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 7);
   for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness']) {
     assert.ok(html.includes(`https://prathistgowda.github.io/${repo}/`), repo + ' demo');
@@ -63,6 +67,7 @@ test('current-focus expert topics are present', () => {
 });
 
 test('writing contact certifications and honesty are correct', () => {
+  for (const url of ['https://github.com/prathistgowda', 'https://www.linkedin.com/in/prathist', 'https://medium.com/@prathist', 'https://prathist.substack.com/']) {
     assert.ok(html.includes(url), url);
   }
   assert.match(html, /Synthetic examples only/);
