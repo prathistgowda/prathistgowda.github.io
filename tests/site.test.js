@@ -14,17 +14,17 @@ test('portfolio identifies Prathist and expert focus', () => {
 });
 
 test('hero evidence metrics are accurate and specific', () => {
-  assert.match(html, /<strong>7<\/strong><span>flagship systems<\/span>/);
-  assert.match(html, /<strong>79<\/strong><span>flagship tests<\/span>/);
-  assert.match(html, /<strong>6<\/strong><span>live demos<\/span>/);
+  assert.match(html, /<strong>9<\/strong><span>flagship systems<\/span>/);
+  assert.match(html, /<strong>101<\/strong><span>flagship tests<\/span>/);
+  assert.match(html, /<strong>8<\/strong><span>live demos<\/span>/);
   assert.match(html, /CI<\/strong><span>on every repo<\/span>/);
   assert.match(html, /6 tests · CI/);
   assert.match(html, /10 tests · CI/);
   assert.match(html, /13 tests · CI/);
   assert.match(html, /15 tests · CI/);
   assert.match(html, /14 tests · CI/);
-  // 6 + 6 + 10 + 13 + 15 + 15 + 14 = 79 flagship tests across 7 systems / 6 demos
-  assert.match(html, /7 flagship systems · 79 tests · 6 live demos/);
+  // 6 + 6 + 10 + 13 + 15 + 15 + 14 + 12 + 10 = 101 flagship tests across 9 systems / 8 demos
+  assert.match(html, /9 flagship systems · 101 tests · 8 live demos/);
 });
 
 test('architecture flow is XDM identity consent AJO CJA', () => {
@@ -47,14 +47,14 @@ test('interactive project explorer filters all flagship categories', () => {
 });
 
 test('each flagship card has problem system evidence demo and repo', () => {
-  assert.equal((html.match(/<dt>Problem<\/dt>/g) || []).length, 7);
-  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 7);
+  assert.equal((html.match(/<dt>Problem<\/dt>/g) || []).length, 9);
+  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 9);
   assert.match(html, /Deterministic reconciliation proof engine/);
   assert.match(html, /sfmc-to-ajo-migration-proof/);
   assert.match(html, /Expert standard/);
   assert.doesNotMatch(html, new RegExp(['Credit' + ' One', 'Hash' + 'node'].join('|'), 'i'));
-  assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 7);
-  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness']) {
+  assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 9);
+  for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness', 'rippling-acc-to-ajo-aep-migration', 'altumind-launch-analytics-consent-proof']) {
     assert.ok(html.includes(`https://prathistgowda.github.io/${repo}/`), repo + ' demo');
     assert.ok(html.includes(`https://github.com/prathistgowda/${repo}`), repo + ' repo');
   }
@@ -87,7 +87,7 @@ test('writing contact certifications and honesty are correct', () => {
   assert.match(html, /illustrative 300K\+ healthcare-profile scale/);
   assert.match(html, /HIPAA-aware data handling/);
   assert.match(html, /no client, PHI, or confidential details/);
-  assert.match(html, /SFMC custom-action sendoff migration to native AJO/); assert.match(html, /The Sendoff Was Still in SFMC/);
+  assert.match(html, /Rippling ACC → AJO\/AEP Migration · Jan 2021–Jul 2022/); assert.match(html, /Altumind Launch \/ Analytics Consent Proof · Jan 2020–Jan 2021/); assert.match(html, /no AEP\/AJO\/CJA claims for this period/); assert.doesNotMatch(html, /Roche/); assert.match(html, /SFMC custom-action sendoff migration to native AJO/); assert.match(html, /The Sendoff Was Still in SFMC/);
   assert.match(html, /simulators themselves were not used in those projects; no client data\/official endorsement/);
 });
 
@@ -127,7 +127,7 @@ test('modern accessible responsive design has no external dependencies', () => {
     assert.match(html, new RegExp(`assets/demo-${key}\\.gif`));
     assert.match(html, new RegExp(`data-static-preview="assets/project-${key}\\.jpg"`));
   }
-  assert.equal((html.match(/class="project-preview"/g) || []).length, 7);
+  assert.equal((html.match(/class="project-preview"/g) || []).length, 9);
   assert.match(css, /\.project-preview img/);
   for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness']) {
     assert.ok(html.includes(`https://github.com/prathistgowda/${repo}/releases/tag/v1.0.0`), repo + ' release');
