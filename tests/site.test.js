@@ -52,7 +52,7 @@ test('each flagship card has problem system evidence demo and repo', () => {
   assert.match(html, /Deterministic reconciliation proof engine/);
   assert.match(html, /sfmc-to-ajo-migration-proof/);
   assert.match(html, /Expert standard/);
-  assert.doesNotMatch(html, /Credit One|Hashnode|hashnode/);
+  assert.doesNotMatch(html, new RegExp(['Credit' + ' One', 'Hash' + 'node'].join('|'), 'i'));
   assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 7);
   for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness']) {
     assert.ok(html.includes(`https://prathistgowda.github.io/${repo}/`), repo + ' demo');
