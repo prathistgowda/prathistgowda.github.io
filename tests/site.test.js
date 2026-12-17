@@ -52,7 +52,8 @@ test('each flagship card has problem system evidence demo and repo', () => {
   assert.match(html, /Deterministic reconciliation proof engine/);
   assert.match(html, /sfmc-to-ajo-migration-proof/);
   assert.match(html, /Expert standard/);
-  assert.doesNotMatch(html, new RegExp(['Credit' + ' One', 'Hash' + 'node'].join('|'), 'i'));
+  assert.match(html, /Credit One Bank/);
+  assert.doesNotMatch(html, /Hashnode|Financial-services journey work|no bank\/client name/i);
   assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 11);
   for (const repo of ['bank-ajo-campaign-journey-waterfall-proof', 'ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness', 'rippling-acc-to-ajo-aep-migration', 'rippling-initial-ajo-cja-aep-issues-proof', 'altumind-launch-analytics-consent-proof']) {
     assert.ok(html.includes(`https://prathistgowda.github.io/${repo}/`), repo + ' demo');
@@ -62,17 +63,17 @@ test('each flagship card has problem system evidence demo and repo', () => {
 
 test('projects are grouped inside companies in correct date order', () => {
   const companies = [...html.matchAll(/data-company="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(companies, ['financial-services', 'sagility', 'new-england-college', 'rippling', 'altumind']);
-  for (const head of ['Financial-services journey work', 'Aug 2024–Nov 2026 · 6 projects', 'Sagility', 'Jul 2023–May 2024 · 1 project', 'New England College', 'Apr–Jul 2023 · 1 project', 'Rippling', 'Jan 2021–Jul 2022 · 2 projects', 'Altumind', 'Jan 2020–Jan 2021 · 1 project']) {
+  assert.deepEqual(companies, ['credit-one-bank', 'sagility', 'new-england-college', 'rippling', 'altumind']);
+  for (const head of ['Credit One Bank', 'Aug 2024–Nov 2026 · 6 projects', 'Sagility', 'Jul 2023–May 2024 · 1 project', 'New England College', 'Apr–Jul 2023 · 1 project', 'Rippling', 'Jan 2021–Jul 2022 · 2 projects', 'Altumind', 'Jan 2020–Jan 2021 · 1 project']) {
     assert.ok(html.includes(head), head);
   }
   // Sagility (Jul 2023–May 2024) comes before NEC (Apr–Jul 2023); Rippling holds both its projects
   assert.ok(html.indexOf('data-company="sagility"') < html.indexOf('data-company="new-england-college"'));
   const rippling = html.slice(html.indexOf('data-company="rippling"'), html.indexOf('data-company="altumind"'));
   assert.ok(rippling.includes('rippling-acc-to-ajo-aep-migration') && rippling.includes('rippling-initial-ajo-cja-aep-issues-proof'));
-  const bank = html.slice(html.indexOf('data-company="financial-services"'), html.indexOf('data-company="sagility"'));
+  const bank = html.slice(html.indexOf('data-company="credit-one-bank"'), html.indexOf('data-company="sagility"'));
   for (const repo of ['bank-ajo-campaign-journey-waterfall-proof', 'sfmc-to-ajo-migration-proof', 'ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine']) {
-    assert.ok(bank.includes(repo), repo + ' inside financial-services group');
+    assert.ok(bank.includes(repo), repo + ' inside Credit One Bank group');
   }
   assert.match(html, /Projects are grouped inside the company where the work happened, newest first/);
   assert.match(js, /company-group/);

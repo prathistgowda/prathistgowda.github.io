@@ -4,17 +4,17 @@
 [![Live Site](https://img.shields.io/badge/Live%20Site-Open-0ea5e9?style=flat-square)](https://prathistgowda.github.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-Portfolio site: speaking photo, dark bento layout, sticky glass navigation, inspectable evidence (**11 flagship systems · 127 flagship tests · 10 live demos · CI**), interactive project explorer (including Case studies / CJA / Healthcare filters), architecture flow **XDM → Identity → Consent → AJO → CJA**, and current-focus topics covering agentic governance, consent propagation/suppression proof, identity resolution, real-time decisioning, failure injection, and trusted measurement. Projects are grouped inside the company where the work happened, newest first: six from financial-services journey work (Aug 2024–Nov 2026), Sagility (Jul 2023–May 2024), New England College (Apr–Jul 2023), two from Rippling (Jan 2021–Jul 2022), and Altumind (Jan 2020–Jan 2021) — each year-appropriate to its role. Synthetic systems rebuilt from project patterns — the simulators themselves were not used in those projects; no client data/official endorsement.
+Portfolio site: speaking photo, dark bento layout, sticky glass navigation, inspectable evidence (**11 flagship systems · 127 flagship tests · 10 live demos · CI**), interactive project explorer (including Case studies / CJA / Healthcare filters), architecture flow **XDM → Identity → Consent → AJO → CJA**, and current-focus topics covering agentic governance, consent propagation/suppression proof, identity resolution, real-time decisioning, failure injection, and trusted measurement. Projects are grouped inside the company where the work happened, newest first: six from Credit One Bank (Aug 2024–Nov 2026), Sagility (Jul 2023–May 2024), New England College (Apr–Jul 2023), two from Rippling (Jan 2021–Jul 2022), and Altumind (Jan 2020–Jan 2021) — each year-appropriate to its role. Synthetic systems rebuilt from project patterns — the simulators themselves were not used in those projects; no client data/official endorsement.
 
 Discovery layer: canonical URL, OpenGraph/Twitter cards with speaking photo, JSON-LD `ProfilePage`/`Person`, favicon, web manifest, `robots.txt`, and image sitemap. Project board: [AEP/AJO/CJA Flagship Portfolio](https://github.com/users/prathistgowda/projects/1).
 
 Flagship synthetic tools, grouped by company:
 
-### Financial-services journey work · Aug 2024–Nov 2026
+### Credit One Bank · Aug 2024–Nov 2026
 
 | Project | Live demo | Focus |
 |---|---|---|
-| [Bank AJO Campaigns, Journeys, Custom Actions & Waterfall Proof](https://github.com/prathistgowda/bank-ajo-campaign-journey-waterfall-proof) | [Open](https://prathistgowda.github.io/bank-ajo-campaign-journey-waterfall-proof/) | Initial-days campaigns/journeys, custom-action idempotency, send-time consent, person-based CJA waterfall reconciliation; generic context, synthetic |
+| [Credit One Bank AJO Campaigns, Journeys, Custom Actions & Waterfall Proof](https://github.com/prathistgowda/bank-ajo-campaign-journey-waterfall-proof) | [Open](https://prathistgowda.github.io/bank-ajo-campaign-journey-waterfall-proof/) | Initial-days campaigns/journeys, custom-action idempotency, send-time consent, person-based CJA waterfall reconciliation; company named as project context only, synthetic |
 | [The Sendoff Was Still in SFMC](https://github.com/prathistgowda/sfmc-to-ajo-migration-proof) | Article + proof repo | Custom-action email sendoff into SFMC migrated to native AJO: suppression truth, feedback, reconciliation before cutover |
 | [AJO Journey Failure Simulator](https://github.com/prathistgowda/ajo-journey-failure-simulator) | [Open](https://prathistgowda.github.io/ajo-journey-failure-simulator/) | Journey composition failure, consent, retries, volume, fallback |
 | [Identity Graph Breakpoint Simulator](https://github.com/prathistgowda/identity-graph-breakpoint-simulator) | [Open](https://prathistgowda.github.io/identity-graph-breakpoint-simulator/) | Split profiles, wrong merges, merge policy, CJA inflation |
@@ -57,15 +57,15 @@ Open <http://localhost:4173>. No dependencies; responsive and accessible static 
 
 ## Boundaries
 
-Synthetic examples only. No client code, customer data, confidential implementation details, fake metrics, testimonials, or client logos.
+Synthetic examples only. Companies are named as project context only; no client code, customer data, confidential implementation details, fake metrics, testimonials, client logos, or official endorsement.
 
 
 ## Expert standard
 
-Every flagship states decision, failure seam, proof to demand, and hold/rollback trigger (11 flagship systems · 127 tests · 10 live demos). No client names; financial-services journey work is described generically (Aug 2024–Nov 2026), Sagility, NEC, Rippling and Altumind keep their role dates; no later-era features are attributed to earlier roles.
+Every flagship states decision, failure seam, proof to demand, and hold/rollback trigger (11 flagship systems · 127 tests · 10 live demos). Projects stay inside their company and role dates: Credit One Bank (Aug 2024–Nov 2026), Sagility, NEC, Rippling and Altumind; no later-era features are attributed to earlier roles.
 
 ## Resume skill mapping
 
 Portfolio proof layer for the resume: AJO/CJA/AEP systems, certifications (AD0-E606, AD0-E604, Real-Time CDP Collaboration, PMI CJA, PMI & LI Adobe Analytics), MS Computer Information Systems (New England College) and BE Electronics & Communication Engineering (VTU).
 
-No client name or client data is published here; examples are synthetic and labelled.
+Companies are named as project context only; no client data is published here, and examples are synthetic and labelled.
