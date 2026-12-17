@@ -49,3 +49,11 @@ img{max-width:100%}
 .project-preview{margin:-.35rem -.35rem 1.15rem;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:#071226}.project-preview img{display:block;width:100%;aspect-ratio:960/540;object-fit:cover;transition:transform .35s ease}.project-card:hover .project-preview img{transform:scale(1.025)}@media(prefers-reduced-motion:reduce){.project-preview img{transition:none}.project-card:hover .project-preview img{transform:none}}
 .project-preview{aspect-ratio:960/540}.project-preview img{width:100%;height:100%;object-fit:cover;object-position:center top}
 
+
+/* Company-grouped flagship projects */
+.company-group{margin-top:2.6rem}.company-group[hidden]{display:none}
+.company-head{max-width:860px;margin-bottom:1.1rem;padding-left:1rem;border-left:3px solid var(--blue)}
+.company-head h3{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.05;letter-spacing:-.03em;margin:.3rem 0 .5rem}
+.company-head p:last-child{color:var(--muted);margin:0}
+.project-card h4{font-size:1.45rem;line-height:1.18;letter-spacing:-.02em;margin:.6rem 0}
+@media print{.company-head{border-left-color:#999}.company-head p:last-child{color:#333}}

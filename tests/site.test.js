@@ -14,17 +14,17 @@ test('portfolio identifies Prathist and expert focus', () => {
 });
 
 test('hero evidence metrics are accurate and specific', () => {
-  assert.match(html, /<strong>10<\/strong><span>flagship systems<\/span>/);
-  assert.match(html, /<strong>115<\/strong><span>flagship tests<\/span>/);
-  assert.match(html, /<strong>9<\/strong><span>live demos<\/span>/);
+  assert.match(html, /<strong>11<\/strong><span>flagship systems<\/span>/);
+  assert.match(html, /<strong>127<\/strong><span>flagship tests<\/span>/);
+  assert.match(html, /<strong>10<\/strong><span>live demos<\/span>/);
   assert.match(html, /CI<\/strong><span>on every repo<\/span>/);
   assert.match(html, /6 tests · CI/);
   assert.match(html, /10 tests · CI/);
   assert.match(html, /13 tests · CI/);
   assert.match(html, /15 tests · CI/);
   assert.match(html, /14 tests · CI/);
-  // 14 + 6 + 6 + 10 + 13 + 15 + 15 + 14 + 12 + 10 = 115 flagship tests across 10 systems / 9 demos
-  assert.match(html, /10 flagship systems · 115 tests · 9 live demos/);
+// 14 + 6 + 6 + 10 + 13 + 15 + 15 + 14 + 12 + 12 + 10 = 127 flagship tests across 11 systems / 10 demos
+  assert.match(html, /11 flagship systems · 127 tests · 10 live demos/);
 });
 
 test('architecture flow is XDM identity consent AJO CJA', () => {
@@ -47,17 +47,36 @@ test('interactive project explorer filters all flagship categories', () => {
 });
 
 test('each flagship card has problem system evidence demo and repo', () => {
-  assert.equal((html.match(/<dt>Problem<\/dt>/g) || []).length, 10);
-  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 10);
+  assert.equal((html.match(/<dt>Problem<\/dt>/g) || []).length, 11);
+  assert.equal((html.match(/<dt>System<\/dt>/g) || []).length, 11);
   assert.match(html, /Deterministic reconciliation proof engine/);
   assert.match(html, /sfmc-to-ajo-migration-proof/);
   assert.match(html, /Expert standard/);
   assert.doesNotMatch(html, new RegExp(['Credit' + ' One', 'Hash' + 'node'].join('|'), 'i'));
-  assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 10);
-  for (const repo of ['bank-ajo-campaign-journey-waterfall-proof', 'ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness', 'rippling-acc-to-ajo-aep-migration', 'altumind-launch-analytics-consent-proof']) {
+  assert.equal((html.match(/<dt>Evidence<\/dt>/g) || []).length, 11);
+  for (const repo of ['bank-ajo-campaign-journey-waterfall-proof', 'ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness', 'rippling-acc-to-ajo-aep-migration', 'rippling-initial-ajo-cja-aep-issues-proof', 'altumind-launch-analytics-consent-proof']) {
     assert.ok(html.includes(`https://prathistgowda.github.io/${repo}/`), repo + ' demo');
     assert.ok(html.includes(`https://github.com/prathistgowda/${repo}`), repo + ' repo');
   }
+});
+
+test('projects are grouped inside companies in correct date order', () => {
+  const companies = [...html.matchAll(/data-company="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(companies, ['financial-services', 'sagility', 'new-england-college', 'rippling', 'altumind']);
+  for (const head of ['Financial-services journey work', 'Aug 2024–Nov 2026 · 6 projects', 'Sagility', 'Jul 2023–May 2024 · 1 project', 'New England College', 'Apr–Jul 2023 · 1 project', 'Rippling', 'Jan 2021–Jul 2022 · 2 projects', 'Altumind', 'Jan 2020–Jan 2021 · 1 project']) {
+    assert.ok(html.includes(head), head);
+  }
+  // Sagility (Jul 2023–May 2024) comes before NEC (Apr–Jul 2023); Rippling holds both its projects
+  assert.ok(html.indexOf('data-company="sagility"') < html.indexOf('data-company="new-england-college"'));
+  const rippling = html.slice(html.indexOf('data-company="rippling"'), html.indexOf('data-company="altumind"'));
+  assert.ok(rippling.includes('rippling-acc-to-ajo-aep-migration') && rippling.includes('rippling-initial-ajo-cja-aep-issues-proof'));
+  const bank = html.slice(html.indexOf('data-company="financial-services"'), html.indexOf('data-company="sagility"'));
+  for (const repo of ['bank-ajo-campaign-journey-waterfall-proof', 'sfmc-to-ajo-migration-proof', 'ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine']) {
+    assert.ok(bank.includes(repo), repo + ' inside financial-services group');
+  }
+  assert.match(html, /Projects are grouped inside the company where the work happened, newest first/);
+  assert.match(js, /company-group/);
+  assert.match(css, /\.company-group/);
 });
 
 test('current-focus expert topics are present', () => {
@@ -87,7 +106,7 @@ test('writing contact certifications and honesty are correct', () => {
   assert.match(html, /illustrative 300K\+ healthcare-profile scale/);
   assert.match(html, /HIPAA-aware data handling/);
   assert.match(html, /no client, PHI, or confidential details/);
-  assert.match(html, /Rippling ACC → AJO\/AEP Migration · Jan 2021–Jul 2022/); assert.match(html, /Altumind Launch \/ Analytics Consent Proof · Jan 2020–Jan 2021/); assert.match(html, /no AEP\/AJO\/CJA claims for this period/); assert.doesNotMatch(html, /Roche/); assert.match(html, /SFMC custom-action sendoff migration to native AJO/); assert.match(html, /The Sendoff Was Still in SFMC/);
+  assert.match(html, /Rippling ACC → AJO\/AEP Migration · Jan 2021–Jul 2022/); assert.match(html, /Altumind Launch \/ Analytics Consent Proof · Jan 2020–Jan 2021/); assert.match(html, /no AEP\/AJO\/CJA claims for this period/); assert.doesNotMatch(html, /Roche/); assert.match(html, /SFMC-to-native-AJO migration/); assert.match(html, /The Sendoff Was Still in SFMC/);
   assert.match(html, /simulators themselves were not used in those projects; no client data\/official endorsement/);
 });
 
@@ -127,7 +146,7 @@ test('modern accessible responsive design has no external dependencies', () => {
     assert.match(html, new RegExp(`assets/demo-${key}\\.gif`));
     assert.match(html, new RegExp(`data-static-preview="assets/project-${key}\\.jpg"`));
   }
-  assert.equal((html.match(/class="project-preview"/g) || []).length, 10);
+  assert.equal((html.match(/class="project-preview"/g) || []).length, 11);
   assert.match(css, /\.project-preview img/);
   for (const repo of ['ajo-journey-failure-simulator', 'identity-graph-breakpoint-simulator', 'xdm-ingestion-contract-validator', 'consent-propagation-suppression-proof-engine', 'nec-athletics-cja-journey-analytics', 'sagility-healthcare-aep-ajo-readiness']) {
     assert.ok(html.includes(`https://github.com/prathistgowda/${repo}/releases/tag/v1.0.0`), repo + ' release');
