@@ -75,3 +75,50 @@ img{max-width:100%}
 .writing-list>a strong{color:#fff}.writing-list>a span{color:var(--muted)}
 .writing-links{margin:0}.writing-links a{font-weight:850}
 @media print{.hiring-path,.channel-map,.timeline li,.writing-list>a{background:#fff;color:#111}.channel-map td,.timeline span,.writing-list>a span{color:#333}}
+
+/* Failure lab, synthetic benchmarks, break-it tour, public evidence */
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.lab-card{display:flex;flex-direction:column;padding:1.4rem;border:1px solid var(--line);border-radius:24px;background:rgba(13,27,52,.66)}
+.lab-card[hidden]{display:none}.lab-card h3{margin:.7rem 0 .4rem}.lab-card p{color:var(--muted);margin:.35rem 0}.lab-card p strong{color:#fff}
+.lab-card a{margin-top:auto;padding-top:.8rem;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.sev{text-transform:uppercase;letter-spacing:.13em;font-size:.7rem;font-weight:900;padding:.3rem .6rem;border-radius:999px;border:1px solid var(--line)}
+.sev-critical{color:#fda4af;border-color:rgba(244,114,182,.5)}.sev-high{color:var(--amber);border-color:rgba(251,191,36,.45)}.sev-medium{color:var(--blue)}
+.bench-wrap{margin-top:2rem;padding:1.2rem;border:1px solid var(--line);border-radius:24px;background:rgba(13,27,52,.66);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bench{width:100%;border-collapse:collapse;min-width:680px}
+.bench th,.bench td{text-align:left;padding:.75rem .8rem;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+.bench th{color:#fff;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
+.bench td:nth-child(2){color:#fff;font-weight:900;font-size:1.15rem;white-space:nowrap}
+.bench td:first-child a{font-weight:850;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.bench tfoot td{color:#fff;font-weight:850;border-bottom:0}
+.bench-note{color:var(--muted);margin-top:1rem}
+.tour{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:tour}
+.tour li{display:flex;flex-direction:column;padding:1.5rem;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:24px;background:linear-gradient(180deg,rgba(17,38,70,.78),rgba(7,18,38,.78))}
+.tour-step{color:var(--blue);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem}
+.tour h3{margin:.6rem 0 .4rem}.tour p{color:var(--muted);margin:.35rem 0}.tour p strong{color:#fff}
+.tour a{margin-top:auto;padding-top:.8rem;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.evidence-grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1020px){.lab-grid,.tour{grid-template-columns:1fr 1fr}.evidence-grid{grid-template-columns:1fr 1fr}}
+@media print{.lab-card,.tour li,.bench-wrap{background:#fff;color:#111}.lab-card p,.tour p,.bench td{color:#333}.bench th,.lab-card p strong,.tour p strong{color:#111}}
+
+/* Mobile proof fixes: compact sticky nav, anchor offset, tap targets, no x-overflow */
+html{overflow-x:hidden}
+section[id]{scroll-margin-top:104px}
+.flow a,.timeline a,footer nav a,.writing-links a{display:inline-flex;align-items:center;min-height:44px}
+.hiring-path a,.hot-card p a{padding:.65rem .1rem;margin:-.65rem 0}
+@media(max-width:720px){
+  section[id]{scroll-margin-top:132px}
+  .nav{gap:.45rem;padding:.6rem .7rem;border-radius:24px}
+  .brand small{display:none}
+  .nav nav{flex-wrap:nowrap;overflow-x:auto;width:100%;justify-content:flex-start;padding-bottom:.25rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav nav a{white-space:nowrap;padding:.55rem .7rem}
+  .lab-grid,.tour,.evidence-grid{grid-template-columns:1fr}
+  .bench-wrap{padding:.8rem}
+  .section{padding:3.4rem 0}
+  .card-top{flex-wrap:wrap}
+  .project-card{padding:1.25rem}
+  .actions .button{flex:1 1 auto;text-align:center}
+}
+.bench td:first-child{width:34%}
+@media(max-width:720px){.bench{min-width:600px}.bench th,.bench td{padding:.65rem .6rem}}
+@media(max-width:1280px){.brand small{display:none}.nav nav a{padding:.5rem .55rem;font-size:.94rem;white-space:nowrap}.brand{white-space:nowrap}}

@@ -1,5 +1,5 @@
 
-const filters = [...document.querySelectorAll('.filter')];
+const filters = [...document.querySelectorAll('[data-filter]')];
 const cards = [...document.querySelectorAll('.project-card')];
 const companyGroups = [...document.querySelectorAll('.company-group')];
 const status = document.getElementById('explorer-status');
@@ -37,4 +37,25 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const img of document.querySelectorAll('img[data-static-preview]')) {
     img.src = img.dataset.staticPreview;
   }
+}
+
+// Failure-mode lab severity filter.
+const sevFilters = [...document.querySelectorAll('[data-severity-filter]')];
+const labCards = [...document.querySelectorAll('.lab-card')];
+const labStatus = document.getElementById('lab-status');
+for (const button of sevFilters) {
+  button.addEventListener('click', () => {
+    const selected = button.dataset.severityFilter;
+    for (const item of sevFilters) {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    }
+    let shown = 0;
+    for (const card of labCards) {
+      card.hidden = selected !== 'all' && card.dataset.severity !== selected;
+      if (!card.hidden) shown += 1;
+    }
+    if (labStatus) labStatus.textContent = `Showing ${shown} failure seam${shown === 1 ? '' : 's'}${selected === 'all' ? '' : ` at ${selected} severity`}.`;
+  });
 }

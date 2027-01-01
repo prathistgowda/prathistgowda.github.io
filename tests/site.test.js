@@ -161,3 +161,44 @@ test('best-in-field additions: resume, channels, decisions, experience, writing'
   for (const s of ['60-second path','Email · SMS · Push · In-app · Web · Code-based · Direct mail · WhatsApp','id="decisions"','Consent at send, not entry','Channel coverage','id="experience"','Where the systems','Your AJO Journey Sends Through SFMC','Consent Changed. The Journey Didn’t','AJO B2B Edition','Databricks','Adobe Tags (Launch)','App Builder']) assert.ok(html.includes(s), s);
   assert.doesNotMatch(html, /Campaign Standard|Adobe Target|Senior Software Engineer|initial-days/i);
 });
+
+test('failure lab, synthetic benchmarks, break-it tour, public evidence', () => {
+  for (const id of ['failure-lab', 'benchmarks', 'break-it', 'evidence']) assert.ok(html.includes(`id="${id}"`), id);
+  // severity filter wiring, scoped so it cannot clash with the project explorer
+  for (const sev of ['all', 'critical', 'high', 'medium']) assert.ok(html.includes(`data-severity-filter="${sev}"`), sev);
+  assert.equal((html.match(/class="lab-card"/g) || []).length, 9);
+  assert.match(js, /data-severity-filter/);
+  assert.match(js, /querySelectorAll\('\[data-filter\]'\)/);
+  assert.match(html, /id="lab-status"[^>]*aria-live="polite"/);
+  // benchmark table: verified deterministic counts summing to the hero total
+  const bench = html.slice(html.indexOf('id="benchmarks"'), html.indexOf('id="break-it"'));
+  const counts = [...bench.matchAll(/<td>(\d+)<\/td>/g)].map((m) => Number(m[1]));
+  assert.deepEqual(counts, [14, 15, 15, 14, 13, 12, 12, 10, 10, 8, 8, 131]);
+  assert.equal(counts.slice(0, 11).reduce((a, b) => a + b, 0), 131);
+  assert.match(bench, /Method:/);
+  assert.match(bench, /labelled synthetic fixtures/);
+  assert.match(bench, /not production metrics/);
+  assert.doesNotMatch(bench, /%|conversion rate|revenue/i);
+  // guided tour: three steps, each with an expected verdict
+  const tour = html.slice(html.indexOf('id="break-it"'), html.indexOf('id="expert-standard"'));
+  assert.equal((tour.match(/Expected verdict:/g) || []).length, 3);
+  assert.equal((tour.match(/tour-step/g) || []).length, 3);
+  // public evidence: exact status only, SISIMPACT never claimed published
+  const ev = html.slice(html.indexOf('id="evidence"'), html.indexOf('class="cta'));
+  assert.match(ev, /AD0-E606/); assert.match(ev, /AD0-E604/);
+  assert.match(ev, /Medium/); assert.match(ev, /The Identity Graph/);
+  assert.match(ev, /Adobe Experience League contributor/);
+  assert.match(ev, /accepted for presentation and publication consideration at SISIMPACT/);
+  assert.match(ev, /Final publication is not claimed/);
+  assert.doesNotMatch(ev, /published in|IEEE Xplore|testimonial/i);
+  // no created/updated/posted date language anywhere new
+  assert.doesNotMatch(html, /\b(created|updated|posted) (on|in) \d/i);
+});
+
+test('mobile proof fixes are in the stylesheet', () => {
+  assert.match(css, /section\[id\]\{scroll-margin-top:104px\}/);
+  assert.match(css, /\.nav nav\{flex-wrap:nowrap;overflow-x:auto/);
+  assert.match(css, /\.lab-grid,\.tour,\.evidence-grid\{grid-template-columns:1fr\}/);
+  assert.match(css, /footer nav a[^}]*min-height:44px/);
+  assert.match(css, /html\{overflow-x:hidden\}/);
+});

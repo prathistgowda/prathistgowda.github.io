@@ -74,7 +74,7 @@
 <header class="nav">
   <a class="brand" href="#main" aria-label="Prathist portfolio home"><span class="brand-mark" aria-hidden="true">PG</span><span>Prathist<small>AJO · CJA · AEP</small></span></a>
   <nav aria-label="Primary">
-    <a href="#projects">Systems</a><a href="#architecture">Architecture</a><a href="#decisions">Decisions</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#writing">Writing</a><a href="PrathistGowda-Resume.pdf" download="PrathistGowda-Resume.pdf">Resume</a>
+    <a href="#projects">Systems</a><a href="#failure-lab">Failure lab</a><a href="#evidence">Evidence</a><a href="#architecture">Architecture</a><a href="#decisions">Decisions</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#writing">Writing</a><a href="PrathistGowda-Resume.pdf" download="PrathistGowda-Resume.pdf">Resume</a>
     <a class="nav-cta" href="https://github.com/prathistgowda">GitHub ↗</a>
   </nav>
 </header>
@@ -178,7 +178,7 @@
             <div><dt>Problem</dt><dd>Journeys ran in AJO, but email still left through a custom action into Salesforce Marketing Cloud — rendering rules, suppression truth, bounce feedback, and measurement lived in the old platform.</dd></div>
             <div><dt>What I did</dt><dd>Inventoried the sendoff payload contract, extracted template-embedded rules to native homes, moved consent/suppression into AEP first reconciled by reason, and built a deterministic reconciliation proof engine for identity, consent conflicts, eligibility reasons, and in-flight disposition.</dd></div>
             <div><dt>System</dt><dd>Deterministic reconciliation proof engine: duplicate Contact Keys, identity split/collapse risk, consent-conflict resolution, eligibility with reasons, in-flight disposition — checks that should never depend on a spreadsheet.</dd></div>
-            <div><dt>Evidence</dt><dd>Proof before volume: journey-by-journey cutover with parallel-run reconciliation, custom action retained as rollback, 6/6 tests on labelled synthetic data. No client data.</dd></div>
+            <div><dt>Evidence</dt><dd>Proof before volume: journey-by-journey cutover with parallel-run reconciliation, custom action retained as rollback, 8/8 tests on labelled synthetic data. No client data.</dd></div>
           </dl>
           <ul class="chips"><li>Custom action</li><li>Native AJO email</li><li>Suppression proof</li><li>Reconciliation</li></ul>
           <div class="card-actions"><a class="primary-link" href="https://medium.com/@prathist/your-ajo-journey-sends-through-sfmc-moving-the-sendoff-native-is-the-real-migration-51d018bd5c8e">Companion article ↗</a><a href="https://github.com/prathistgowda/sfmc-to-ajo-migration-proof">Repository ↗</a></div>
@@ -316,6 +316,62 @@
     </div>
   </section>
 
+
+  <section id="failure-lab" class="section" aria-labelledby="failure-lab-title">
+    <div class="section-head"><p class="eyebrow">Failure-mode lab</p><h2 id="failure-lab-title">Break the seams,<br>not the happy path.</h2><p>The flagship simulators combined into one lab: each seam below is a composition failure that passes component testing and breaks in production patterns. Severity is the blast radius if it ships unproved — a wrong send, a suppression miss, or measurement nobody can defend. Every seam links to the synthetic system that proves it.</p></div>
+    <div class="explorer" role="group" aria-label="Filter failure seams by severity">
+      <button type="button" class="filter sev-filter active" data-severity-filter="all" aria-pressed="true">All seams</button>
+      <button type="button" class="filter sev-filter" data-severity-filter="critical" aria-pressed="false">Critical</button>
+      <button type="button" class="filter sev-filter" data-severity-filter="high" aria-pressed="false">High</button>
+      <button type="button" class="filter sev-filter" data-severity-filter="medium" aria-pressed="false">Medium</button>
+    </div>
+    <p id="lab-status" class="sr-only" aria-live="polite">Showing all failure seams.</p>
+    <div class="lab-grid">
+      <article class="lab-card" data-severity="critical"><div class="card-top"><span class="sev sev-critical">Critical</span><span class="tests">Consent</span></div><h3>Consent revoked during the wait</h3><p><strong>What breaks:</strong> entry eligibility was true, permission changed mid-journey, and the send node never re-checks.</p><p><strong>Proof demanded:</strong> send-time gate verdict — suppress or hold, reconciled to the suppression identity, not the entry snapshot.</p><a href="https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/">Run the consent proof →</a></article>
+      <article class="lab-card" data-severity="critical"><div class="card-top"><span class="sev sev-critical">Critical</span><span class="tests">AJO custom actions</span></div><h3>Timeout after accept, blind retry</h3><p><strong>What breaks:</strong> the endpoint accepted, the response timed out, and a retry without idempotency sends or charges twice.</p><p><strong>Proof demanded:</strong> retry classification and idempotency keys proved before any retry policy is trusted.</p><a href="https://prathistgowda.github.io/bank-ajo-campaign-journey-waterfall-proof/">Run the waterfall proof →</a></article>
+      <article class="lab-card" data-severity="critical"><div class="card-top"><span class="sev sev-critical">Critical</span><span class="tests">Identity</span></div><h3>Shared-device wrong merge</h3><p><strong>What breaks:</strong> two people collapse into one profile; consent, caps and personalization now belong to the wrong human.</p><p><strong>Proof demanded:</strong> fragments-to-clusters evidence with duplicate-send, cap-multiplier and person-count impact.</p><a href="https://prathistgowda.github.io/identity-graph-breakpoint-simulator/">Run the identity simulator →</a></article>
+      <article class="lab-card" data-severity="high"><div class="card-top"><span class="sev sev-high">High</span><span class="tests">XDM contract</span></div><h3>Parses, but never attaches</h3><p><strong>What breaks:</strong> the payload is valid JSON, yet identityMap, timestamp or eventType drift means the profile never attaches and AJO never triggers.</p><p><strong>Proof demanded:</strong> contract verdict with JSON-path findings — expected vs actual — before ingestion is called ready.</p><a href="https://prathistgowda.github.io/xdm-ingestion-contract-validator/">Run the contract validator →</a></article>
+      <article class="lab-card" data-severity="high"><div class="card-top"><span class="sev sev-high">High</span><span class="tests">AJO execution</span></div><h3>Re-entrance ≠ deduplication ≠ capping</h3><p><strong>What breaks:</strong> three different controls treated as one, and the journey double-sends while every dashboard looks calm.</p><p><strong>Proof demanded:</strong> failure-injection verdict across re-entrance, stale profile, capping timing and fallback.</p><a href="https://prathistgowda.github.io/ajo-journey-failure-simulator/">Run the failure simulator →</a></article>
+      <article class="lab-card" data-severity="high"><div class="card-top"><span class="sev sev-high">High</span><span class="tests">Migration</span></div><h3>Sendoff still in the old platform</h3><p><strong>What breaks:</strong> journeys run in AJO while rendering, suppression truth and bounce feedback still live in SFMC — two sources of permission.</p><p><strong>Proof demanded:</strong> consent and suppression reconciled by reason in AEP first, canvas last, custom action kept as rollback.</p><a href="https://github.com/prathistgowda/sfmc-to-ajo-migration-proof">Inspect the migration proof →</a></article>
+      <article class="lab-card" data-severity="high"><div class="card-top"><span class="sev sev-high">High</span><span class="tests">Identity · Consent</span></div><h3>Stale merge winner decides consent</h3><p><strong>What breaks:</strong> merge policy picks the older fragment, so yesterday’s permission overrules today’s opt-out.</p><p><strong>Proof demanded:</strong> merge policy treated as a consent decision, with wrong-fragment and stale-winner cases proved separately.</p><a href="https://prathistgowda.github.io/identity-graph-breakpoint-simulator/">Run the identity simulator →</a></article>
+      <article class="lab-card" data-severity="medium"><div class="card-top"><span class="sev sev-medium">Medium</span><span class="tests">CJA measurement</span></div><h3>Waterfall without denominators</h3><p><strong>What breaks:</strong> stage rates blend persons, events and devices until conversion is an opinion with a percentage sign.</p><p><strong>Proof demanded:</strong> person-based reconciliation, stage by stage, every rate carrying its named denominator.</p><a href="https://prathistgowda.github.io/nec-athletics-cja-journey-analytics/">Run the CJA proof →</a></article>
+      <article class="lab-card" data-severity="medium"><div class="card-top"><span class="sev sev-medium">Medium</span><span class="tests">Collection</span></div><h3>Tag fires before consent</h3><p><strong>What breaks:</strong> the beacon leaves before the consent decision exists, and every downstream proof inherits the violation.</p><p><strong>Proof demanded:</strong> denied means no beacon — data layer, rules and Workspace counts proved under the consent gate.</p><a href="https://prathistgowda.github.io/altumind-launch-analytics-consent-proof/">Run the Launch proof →</a></article>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="section" aria-labelledby="benchmarks-title">
+    <div class="section-head"><p class="eyebrow">Synthetic benchmarks</p><h2 id="benchmarks-title">Deterministic tests,<br>labelled synthetic.</h2><p><strong>Method:</strong> each flagship is a dependency-free deterministic engine exercised by its own test suite against labelled synthetic fixtures — the same inputs always produce the same verdict. Counts below are test cases per system, not coverage percentages and not production metrics: no client data, no live traffic, no claimed Adobe-internal execution. What matters is which failure each test pins down.</p></div>
+    <div class="bench-wrap" role="region" aria-label="Synthetic benchmark table, scrollable" tabindex="0">
+      <table class="bench">
+        <thead><tr><th scope="col">System</th><th scope="col">Synthetic tests</th><th scope="col">What the tests pin down</th><th scope="col">Verdict style</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://prathistgowda.github.io/bank-ajo-campaign-journey-waterfall-proof/">Bank AJO campaigns, journeys &amp; waterfall</a></td><td>14</td><td>Send-time consent, custom-action idempotency, person-based waterfall reconciliation</td><td>READY / CONDITIONAL / HOLD</td></tr>
+          <tr><td><a href="https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/">Consent propagation &amp; suppression</a></td><td>15</td><td>Consent scope, wrong-fragment consent, propagation latency, pre-send gate, fallback bypass</td><td>Send / suppress / hold</td></tr>
+          <tr><td><a href="https://prathistgowda.github.io/nec-athletics-cja-journey-analytics/">NEC Athletics CJA analytics</a></td><td>15</td><td>Cross-domain identity, fallout, attribution, person-count reconciliation</td><td>Readiness verdict</td></tr>
+          <tr><td><a href="https://prathistgowda.github.io/sagility-healthcare-aep-ajo-readiness/">Sagility healthcare AEP/AJO readiness</a></td><td>14</td><td>Web SDK collection, identityMap, consent/DULE, suppression, CJA proof</td><td>READY / CONDITIONAL / NOT READY</td></tr>
+          <tr><td><a href="https://prathistgowda.github.io/xdm-ingestion-contract-validator/">XDM ingestion contract validator</a></td><td>13</td><td>identityMap, timestamp, consent, DULE, type/enum drift, duplicate _id, PII leakage</td><td>PASS / WARN / FAIL</td></tr>
+          <tr><td><a href="https://prathistgowda.github.io/rippling-acc-to-ajo-aep-migration/">Rippling ACC → AJO/AEP migration</a></td><td>12</td><td>Typology-to-consent homes, segment timing, identity collapse, opt-out reconciliation</td><td>MIGRATE / CONDITIONAL / HOLD</td></tr>
+          <tr><td><a href="https://prathistgowda.github.io/rippling-initial-ajo-cja-aep-issues-proof/">Rippling initial AJO/CJA/AEP issues</a></td><td>12</td><td>Duplicate entry, post-wait consent, stale profile, replay inflation, waterfall denominators</td><td>READY / CONDITIONAL / HOLD</td></tr>
+          <tr><td><a href="https://prathistgowda.github.io/identity-graph-breakpoint-simulator/">Identity graph breakpoints</a></td><td>10</td><td>Split, wrong-merge, shared device, recycled identifiers, stale merge winner</td><td>Graph impact verdict</td></tr>
+          <tr><td><a href="https://prathistgowda.github.io/altumind-launch-analytics-consent-proof/">Altumind Launch/Analytics consent</a></td><td>10</td><td>Consent-gated tagging, data-layer PII, Workspace count inflation, seed/suppression proof</td><td>READY / CONDITIONAL / HOLD</td></tr>
+          <tr><td><a href="https://github.com/prathistgowda/sfmc-to-ajo-migration-proof">SFMC sendoff → native AJO reconciliation</a></td><td>8</td><td>Duplicate Contact Keys, consent conflicts, eligibility reasons, in-flight disposition, ugly data</td><td>Reconciliation verdict</td></tr>
+          <tr><td><a href="https://prathistgowda.github.io/ajo-journey-failure-simulator/">AJO journey failure simulator</a></td><td>8</td><td>Re-entrance, consent-changing waits, timeout-after-accept, capping, saturation, ugly data</td><td>Publish / hold</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total across flagship systems</td><td>131</td><td>Deterministic synthetic test cases; verdicts reproducible from labelled fixtures</td><td>—</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="bench-note">Synthetic benchmarks only. Test counts describe the proof engines on this page — they are not production volumes, conversion results, or client outcomes.</p>
+  </section>
+
+  <section id="break-it" class="section" aria-labelledby="break-it-title">
+    <div class="section-head"><p class="eyebrow">Guided break-it tour</p><h2 id="break-it-title">Three breaks.<br>Three expected verdicts.</h2><p>A short tour through the evidence chain. Break each system on purpose and check the verdict against the expectation — if a tool ever says “send” or “publish” here, the tool is wrong.</p></div>
+    <ol class="tour">
+      <li><span class="tour-step">Step 1 · XDM contract</span><h3>Remove the identity, keep the payload</h3><p><strong>Try:</strong> in the contract validator, break the identityMap or duplicate the event _id while leaving the rest of the payload valid.</p><p><strong>Expected verdict:</strong> FAIL — the event parses but does not attach, so AJO trigger readiness and CJA person counting are both unproved.</p><a href="https://prathistgowda.github.io/xdm-ingestion-contract-validator/">Break the contract →</a></li>
+      <li><span class="tour-step">Step 2 · Consent proof</span><h3>Opt out during the wait</h3><p><strong>Try:</strong> in the consent engine, let entry eligibility pass, then revoke permission while the journey is waiting.</p><p><strong>Expected verdict:</strong> suppress or hold — never send on the entry snapshot. Permission is live state, checked at send.</p><a href="https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/">Break the consent gate →</a></li>
+      <li><span class="tour-step">Step 3 · AJO failure injection</span><h3>Re-enter, then time out after accept</h3><p><strong>Try:</strong> in the failure simulator, combine duplicate re-entry with a custom action that times out after accept and no idempotency key.</p><p><strong>Expected verdict:</strong> hold the publish — re-entrance, deduplication and capping are separate controls, and a blind retry duplicates the action.</p><a href="https://prathistgowda.github.io/ajo-journey-failure-simulator/">Break the journey →</a></li>
+    </ol>
+  </section>
+
   <section id="expert-standard" class="section"><div class="section-head"><p class="eyebrow">Expert standard</p><h2>Decision. Seam. Proof. Hold trigger.</h2><p>Every flagship now states the decision it supports, the composition seam where it breaks, the proof to demand before volume, and the hold/rollback trigger. Synthetic and deterministic — verify against current Experience League documentation and sandbox evidence.</p></div></section>
   <section id="hot" class="section" aria-labelledby="hot-title">
     <div class="section-head"><p class="eyebrow">Current focus</p><h2 id="hot-title">Where careful judgment<br>matters most.</h2></div>
@@ -401,6 +457,17 @@
       <li><strong>PMI Authorized</strong>Adobe Customer Journey Analytics (CJA)<span>Certified</span></li>
       <li><strong>PMI &amp; LI Authorized</strong>Adobe Analytics Skills for Decision-Making<span>Certified</span></li>
     </ul>
+  </section>
+
+
+  <section id="evidence" class="section" aria-labelledby="evidence-title">
+    <div class="section-head"><p class="eyebrow">Public evidence</p><h2 id="evidence-title">Status stated exactly.</h2><p>What can be checked publicly, stated at its exact status — nothing upgraded, nothing implied.</p></div>
+    <div class="hot-grid evidence-grid">
+      <article class="hot-card"><span>Certifications</span><h3>Adobe Certified Expert</h3><p>Adobe Journey Optimizer Developer (AD0-E606) and Customer Journey Analytics Developer (AD0-E604), with Adobe Real-Time CDP Collaboration.</p></article>
+      <article class="hot-card"><span>Writing</span><h3>Field notes, synthetic examples</h3><p>Expert writing on <a href="https://medium.com/@prathist">Medium</a> and <em>The Identity Graph</em> newsletter on <a href="https://prathist.substack.com/">Substack</a> — identity, consent, journey failures and trusted measurement.</p></article>
+      <article class="hot-card"><span>Community</span><h3>Adobe Experience League contributor</h3><p>Contributor in the Adobe Experience League communities for AJO, CJA and AEP — practitioner answers on journey, identity, consent and measurement problems.</p></article>
+      <article class="hot-card"><span>Research</span><h3>SISIMPACT papers — accepted for consideration</h3><p>Papers accepted for presentation and publication consideration at SISIMPACT. Final publication is not claimed here; status will be stated exactly as it stands.</p></article>
+    </div>
   </section>
 
   <section class="cta glass-card" aria-labelledby="cta-title">
