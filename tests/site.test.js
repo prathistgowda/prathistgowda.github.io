@@ -158,7 +158,7 @@ test('modern accessible responsive design has no external dependencies', () => {
 test('best-in-field additions: resume, channels, decisions, experience, writing', () => {
   assert.ok((html.match(/download="PrathistGowda-Resume\.pdf"/g) || []).length >= 3); assert.ok(!/data:application\/pdf;base64,/.test(html)); assert.ok((html.match(/href="PrathistGowda-Resume\.pdf"/g) || []).length >= 3);
   assert.ok(fs.existsSync(path.join(root, 'PrathistGowda-Resume.pdf')));
-  for (const s of ['60-second path','Email · SMS · Push · In-app · Web · Code-based · Direct mail · WhatsApp','id="decisions"','Consent at send, not entry','Channel coverage','id="experience"','Where the systems','Your AJO Journey Sends Through SFMC','Consent Changed. The Journey Didn’t','AJO B2B Edition','Databricks','Adobe Tags (Launch)','App Builder']) assert.ok(html.includes(s), s);
+  for (const s of ['60-second path','Email · SMS · Push · In-app · Web · Code-based · Direct mail · WhatsApp','id="decisions"','Consent at send, not entry','Channel coverage','id="experience"','Experience behind','Your AJO Journey Sends Through SFMC','Consent Changed. The Journey Didn’t','AJO B2B Edition','Databricks','Adobe Tags (Launch)','App Builder']) assert.ok(html.includes(s), s);
   assert.doesNotMatch(html, /Campaign Standard|Adobe Target|Senior Software Engineer|initial-days/i);
 });
 
@@ -218,7 +218,11 @@ test('audit guards: no stale counts, SFMC CI, manifest and preview wording', () 
   for (const svg of ['assets/project-rippling.svg', 'assets/project-rippling-issues.svg']) {
     assert.doesNotMatch(fs.readFileSync(path.join(root, svg), 'utf8'), /initial days/i, svg);
   }
-  // architect is a flag, not a title: only the architecture section wording may appear
-  assert.doesNotMatch(html, /\barchitect\b/i);
-  assert.doesNotMatch(readme, /\barchitect\b/i);
+  assert.doesNotMatch(html, /architect/i);
+  assert.doesNotMatch(readme, /architect/i);
+  assert.doesNotMatch(html, /\bIndia\b|Bengaluru|Belgaum/i);
+  assert.match(html, /At Credit One Bank, I build and own/);
+  assert.match(html, /Credit One Bank · Aug 2024–Present/);
+  assert.match(html, /PMI &amp; LL Authorized/);
+  assert.doesNotMatch(html, /<ol class="timeline">|<ul class="certs">/);
 });
