@@ -202,3 +202,23 @@ test('mobile proof fixes are in the stylesheet', () => {
   assert.match(css, /footer nav a[^}]*min-height:44px/);
   assert.match(css, /html\{overflow-x:hidden\}/);
 });
+
+test('audit guards: no stale counts, SFMC CI, manifest and preview wording', () => {
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  const manifestText = fs.readFileSync(path.join(root, 'site.webmanifest'), 'utf8');
+  const pkg = fs.readFileSync(path.join(root, 'package.json'), 'utf8');
+  for (const text of [html, readme, manifestText, pkg]) {
+    assert.doesNotMatch(text, /\b127\b|\b131\b/);
+    assert.match(text, /143/);
+  }
+  assert.match(html, /AJO Migration · Sendoff<\/span><span class="tests">14 tests · CI<\/span>/);
+  assert.match(manifestText, /11 flagship synthetic systems, 143 tests, 10 live demos/);
+  assert.match(readme, /\[PrathistGowda-Resume\.pdf\]\(PrathistGowda-Resume\.pdf\)/);
+  assert.match(html, /Every flagship states its problem, system and evidence/);
+  for (const svg of ['assets/project-rippling.svg', 'assets/project-rippling-issues.svg']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(root, svg), 'utf8'), /initial days/i, svg);
+  }
+  // architect is a flag, not a title: only the architecture section wording may appear
+  assert.doesNotMatch(html, /\barchitect\b/i);
+  assert.doesNotMatch(readme, /\barchitect\b/i);
+});

@@ -2,7 +2,7 @@
   "name": "prathistgowda-github-io",
   "version": "1.0.0",
   "private": true,
-  "description": "Portfolio of Prathist Gowda Ashwath Narayana - AJO/CJA/AEP Developer, Adobe Certified Expert. Company-grouped synthetic flagship systems for identity, consent, XDM contracts, journey failures and trusted measurement, each with live demo and tests.",
+  "description": "Portfolio of Prathist Gowda Ashwath Narayana - AJO/CJA/AEP Developer, Adobe Certified Expert. 11 company-grouped synthetic flagship systems, 143 tests, 10 live demos: identity, consent, XDM contracts, journey failures and trusted measurement.",
   "scripts": {
     "test": "node --test",
     "start": "python3 -m http.server 4173"
