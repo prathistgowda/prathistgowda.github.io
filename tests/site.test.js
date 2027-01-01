@@ -156,7 +156,7 @@ test('modern accessible responsive design has no external dependencies', () => {
 });
 
 test('best-in-field additions: resume, channels, decisions, experience, writing', () => {
-  assert.ok((html.match(/PrathistGowda-Resume\.pdf/g) || []).length >= 3);
+  assert.ok((html.match(/download="PrathistGowda-Resume\.pdf"/g) || []).length >= 3); assert.match(html, /data:application\/pdf;base64,/);
   assert.ok(fs.existsSync(path.join(root, 'PrathistGowda-Resume.pdf')));
   for (const s of ['60-second path','Email · SMS · Push · In-app · Web · Code-based · Direct mail · WhatsApp','id="decisions"','Consent at send, not entry','Channel coverage','id="experience"','Where the systems','Your AJO Journey Sends Through SFMC','Consent Changed. The Journey Didn’t','AJO B2B Edition','Databricks','Adobe Tags (Launch)','App Builder']) assert.ok(html.includes(s), s);
   assert.doesNotMatch(html, /Campaign Standard|Adobe Target|Senior Software Engineer|initial-days/i);
