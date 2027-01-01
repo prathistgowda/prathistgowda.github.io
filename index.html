@@ -74,7 +74,7 @@
 <header class="nav">
   <a class="brand" href="#main" aria-label="Prathist portfolio home"><span class="brand-mark" aria-hidden="true">PG</span><span>Prathist<small>AJO · CJA · AEP</small></span></a>
   <nav aria-label="Primary">
-    <a href="#projects">Systems</a><a href="#architecture">Architecture</a><a href="#hot">Focus areas</a><a href="#expertise">Expertise</a><a href="#writing">Writing</a>
+    <a href="#projects">Systems</a><a href="#architecture">Architecture</a><a href="#decisions">Decisions</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#writing">Writing</a><a href="PrathistGowda-Resume.pdf">Resume</a>
     <a class="nav-cta" href="https://github.com/prathistgowda">GitHub ↗</a>
   </nav>
 </header>
@@ -86,9 +86,18 @@
       <p class="identity">Prathist Gowda Ashwath Narayana · AJO / CJA / AEP Developer</p>
       <p class="lede">I build inspectable systems for difficult Adobe Experience Platform problems: identity that splits or wrong-merges, consent that changes mid-journey, XDM contracts that parse but don’t attach, custom actions that timeout after accept, and measurement that must prove suppression — not assume it.</p>
       <div class="actions">
-        <a class="button primary" href="#projects">Explore flagship systems ↓</a>
+        <a class="button primary" href="PrathistGowda-Resume.pdf">Resume (PDF)</a>
+        <a class="button glass" href="#projects">Live systems ↓</a>
+        <a class="button glass" href="https://github.com/prathistgowda">GitHub ↗</a>
         <a class="button glass" href="https://www.linkedin.com/in/prathist">LinkedIn ↗</a>
-        <a class="button glass" href="https://prathist.substack.com/">The Identity Graph ↗</a>
+      </div>
+      <p class="channels-strip">Email · SMS · Push · In-app · Web · Code-based · Direct mail · WhatsApp — one consent, identity and measurement proof chain</p>
+      <div class="hiring-path" aria-label="Sixty-second hiring path">
+        <strong>60-second path:</strong> AJO/CJA/AEP Developer · Adobe Certified Expert AJO &amp; CJA · Credit One Bank context (Aug 2024–Present) · start with
+        <a href="https://prathistgowda.github.io/bank-ajo-campaign-journey-waterfall-proof/">AJO Waterfall</a>,
+        <a href="https://prathistgowda.github.io/identity-graph-breakpoint-simulator/">Identity Graph</a>,
+        <a href="https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/">Consent Proof</a>
+        — then <a href="PrathistGowda-Resume.pdf">the resume</a>.
       </div>
       <div class="ticker" aria-label="Current expert focus">
         <span>Agentic governance</span><span>Consent as live state</span><span>Identity resolution</span><span>Failure injection</span><span>Trusted measurement</span>
@@ -154,7 +163,7 @@
           <div class="card-top"><span class="tag">AJO Campaigns · Journeys · Waterfall</span><span class="tests">14 tests · CI</span></div>
           <h4>Credit One Bank AJO Campaigns, Journeys, Custom Actions &amp; Waterfall Proof · Aug 2024–Present</h4>
           <dl>
-            <div><dt>Problem</dt><dd>Initial-days Credit One Bank project pattern: campaigns and journeys were the work, custom actions handed off to surrounding systems, and waterfall reports had to prove entry to conversion — entry-time consent, timeout-after-accept retries and unreconciled stages break that proof quietly.</dd></div>
+            <div><dt>Problem</dt><dd>Production Credit One Bank project pattern: campaigns and journeys were the work, custom actions handed off to surrounding systems, and waterfall reports had to prove entry to conversion — entry-time consent, timeout-after-accept retries and unreconciled stages break that proof quietly.</dd></div>
             <div><dt>System</dt><dd>Deterministic proof engine for campaign audience/qualification, send-time consent, shared caps and quiet hours; journey entry/exit/re-entrance and post-wait consent; custom-action idempotency, error path, response mapping and sensitive-payload guard; person-based CJA waterfall reconciliation with named denominators.</dd></div>
             <div><dt>Evidence</dt><dd>READY / CONDITIONAL / HOLD verdict, severity findings with fixes, reconciled waterfall rates, 14/14 tests on labelled synthetic data. Credit One Bank named as project context only; synthetic data, no bank data or official endorsement.</dd></div>
           </dl>
@@ -259,7 +268,7 @@
         </div>
       </section>
       <section class="company-group" data-company="rippling" aria-labelledby="company-rippling">
-        <div class="company-head"><p class="eyebrow">Jan 2021–Jul 2022</p><h3 id="company-rippling">Rippling</h3><p>Adobe Campaign Developer — initial-days ACC-to-AJO/AEP migration and the operational AJO/CJA/AEP issues that followed. Employer named only; no client data.</p></div>
+        <div class="company-head"><p class="eyebrow">Jan 2021–Jul 2022</p><h3 id="company-rippling">Rippling</h3><p>Adobe Campaign Developer — early-adoption ACC-to-AJO/AEP migration and the operational AJO/CJA/AEP issues that followed. Employer named only; no client data.</p></div>
         <div class="bento">
         <article class="project-card accent-amber" data-category="case-studies ajo">
           <figure class="project-preview"><img src="assets/project-rippling.svg" alt="Rippling ACC to AJO AEP migration preview: Campaign Classic v7 batch workflows rebuilt as early AJO and AEP journeys with CJA proof" width="1600" height="900" loading="lazy" decoding="async"></figure>
@@ -267,7 +276,7 @@
           <h4>Rippling ACC → AJO/AEP Migration · Jan 2021–Jul 2022</h4>
           <dl>
             <div><dt>Problem</dt><dd>Campaign Classic v7 batch workflows, typology rules and delivery templates met brand-new AJO/AEP/CJA: batch timing claimed as streaming, typology with no consent home, recipient IDs that do not attach, opt-outs left in ACC.</dd></div>
-            <div><dt>System</dt><dd>Migration proof engine for the initial days: workflow-to-journey mapping, typology-to-consent homes, segment-timing honesty, event schema/dedupe, personalization mapping, in-flight batch disposition, identity collapse risk, opt-out reconciliation, CJA feedback parity.</dd></div>
+            <div><dt>System</dt><dd>Migration proof engine for the early-adoption period: workflow-to-journey mapping, typology-to-consent homes, segment-timing honesty, event schema/dedupe, personalization mapping, in-flight batch disposition, identity collapse risk, opt-out reconciliation, CJA feedback parity.</dd></div>
             <div><dt>Evidence</dt><dd>MIGRATE / CONDITIONAL / HOLD verdict, severity findings with fixes, 12/12 tests on labelled synthetic data. Year-appropriate to 2021–2022; Rippling named as employer only, no client data.</dd></div>
           </dl>
           <ul class="chips"><li>ACC v7 typology</li><li>Early AJO/AEP</li><li>Web SDK audiences</li><li>CJA waterfall</li></ul>
@@ -278,7 +287,7 @@
           <div class="card-top"><span class="tag">Case Study · Initial AJO/CJA/AEP Issues</span><span class="tests">12 tests · CI</span></div>
           <h4>Rippling Initial AJO / CJA / AEP Issues Proof · Jan 2021–Jul 2022</h4>
           <dl>
-            <div><dt>Problem</dt><dd>After early journeys went live, the initial-days issues were composition failures: duplicate entry, batch qualification expected as streaming, consent revoked during waits, stale-profile branches, unattached events and CJA counts that would not reconcile.</dd></div>
+            <div><dt>Problem</dt><dd>After early journeys went live, the early-adoption issues were composition failures: duplicate entry, batch qualification expected as streaming, consent revoked during waits, stale-profile branches, unattached events and CJA counts that would not reconcile.</dd></div>
             <div><dt>System</dt><dd>Diagnosis proof engine for entry dedupe, qualification timing, post-wait consent recheck, profile freshness, event identity/schema drift, replay inflation, profile split, and person-based waterfall reconciliation with named denominators.</dd></div>
             <div><dt>Evidence</dt><dd>READY / CONDITIONAL / HOLD verdict, severity findings with fixes, 12/12 tests on labelled synthetic data. Year-appropriate to 2021–2022; Rippling named as employer only, no client data.</dd></div>
           </dl>
@@ -320,24 +329,65 @@
     </div>
   </section>
 
+  <section id="decisions" class="section" aria-labelledby="decisions-title">
+    <div class="section-head"><p class="eyebrow">Architecture decisions</p><h2 id="decisions-title">Judgment, stated plainly.</h2><p>Decision records from production patterns — labelled patterns only, no client detail. Each one links to the synthetic system that proves it.</p></div>
+    <div class="hot-grid">
+      <article class="hot-card"><span>D1</span><h3>Consent at send, not entry</h3><p>Permission is live state. Entry eligibility is a snapshot; the send node re-checks, or the opt-out during the wait still receives. <a href="https://prathistgowda.github.io/consent-propagation-suppression-proof-engine/">Proof →</a></p></article>
+      <article class="hot-card"><span>D2</span><h3>Re-entrance ≠ deduplication ≠ capping</h3><p>Three different controls with three different failure modes. Conflating them is how journeys double-send. <a href="https://prathistgowda.github.io/ajo-journey-failure-simulator/">Proof →</a></p></article>
+      <article class="hot-card"><span>D3</span><h3>Idempotency before retry</h3><p>Timeout-after-accept means the action may already have happened. Retry classification and idempotency keys come before any retry policy. <a href="https://prathistgowda.github.io/bank-ajo-campaign-journey-waterfall-proof/">Proof →</a></p></article>
+      <article class="hot-card"><span>D4</span><h3>Merge policy is a consent decision</h3><p>The stale winner decides whose permission counts. Identity design and consent design are the same meeting. <a href="https://prathistgowda.github.io/identity-graph-breakpoint-simulator/">Proof →</a></p></article>
+      <article class="hot-card"><span>D5</span><h3>Named denominators</h3><p>A waterfall rate without its denominator is an opinion. Person-based reconciliation, stage by stage. <a href="https://prathistgowda.github.io/nec-athletics-cja-journey-analytics/">Proof →</a></p></article>
+      <article class="hot-card"><span>D6</span><h3>Migration is a data-contract move</h3><p>Typology and template-embedded rules need native consent homes before the canvas moves. <a href="https://github.com/prathistgowda/sfmc-to-ajo-migration-proof">Proof →</a></p></article>
+    </div>
+    <div class="channel-map" aria-label="AJO channel coverage map">
+      <h3>Channel coverage — every channel, same proof chain</h3>
+      <table>
+        <thead><tr><th>Channel</th><th>Journey proof</th><th>Consent proof</th><th>Measurement proof</th></tr></thead>
+        <tbody>
+          <tr><td>Email</td><td>Native AJO + SFMC sendoff migration</td><td>Send-time gate</td><td>Feedback + waterfall</td></tr>
+          <tr><td>SMS</td><td>Orchestrated + event journeys</td><td>idSpecific scope</td><td>Delivery reconciliation</td></tr>
+          <tr><td>Push</td><td>App-surface journeys</td><td>Profile consent scope</td><td>Open/action fallout</td></tr>
+          <tr><td>In-app</td><td>Triggered in-app messages</td><td>Pre-send gate</td><td>Impression-to-action proof</td></tr>
+          <tr><td>Web</td><td>Web channel experiences</td><td>Consent-gated collection</td><td>CJA person reconciliation</td></tr>
+          <tr><td>Code-based</td><td>Code-based experiences</td><td>Suppression identity</td><td>Decision evidence</td></tr>
+          <tr><td>Direct mail</td><td>Audience-qualification sends</td><td>Suppression file proof</td><td>Holdout reading</td></tr>
+          <tr><td>WhatsApp</td><td>Conversational journeys</td><td>Opt-in scope proof</td><td>Conversation fallout</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <div class="section-head"><p class="eyebrow">Experience</p><h2 id="experience-title">Where the systems<br>were earned.</h2></div>
+    <ol class="timeline">
+      <li><strong>Credit One Bank · Aug 2024–Present</strong><span>AJO/CJA Developer — campaigns, journeys, custom actions, SFMC-to-native-AJO migration, CJA waterfall proof.</span><a href="https://prathistgowda.github.io/bank-ajo-campaign-journey-waterfall-proof/">Bank AJO proof →</a></li>
+      <li><strong>Sagility · Jul 2023–May 2024</strong><span>AEP/AJO Developer, healthcare readiness — Web SDK, identity, consent/DULE, suppression, CJA proof.</span><a href="https://prathistgowda.github.io/sagility-healthcare-aep-ajo-readiness/">Sagility flagship →</a></li>
+      <li><strong>New England College · Apr–Jul 2023</strong><span>CJA Intern, athletics journey analytics — identity rules, segments, fallout, attribution.</span><a href="https://prathistgowda.github.io/nec-athletics-cja-journey-analytics/">NEC flagship →</a></li>
+      <li><strong>Rippling · Jan 2021–Jul 2022</strong><span>Adobe Campaign Developer — Campaign Classic to AJO/AEP migration, early AJO/CJA/AEP operations.</span><a href="https://prathistgowda.github.io/rippling-acc-to-ajo-aep-migration/">Rippling flagships →</a></li>
+      <li><strong>Altumind · Jan 2020–Jan 2021</strong><span>Adobe Analytics Developer — Launch/Analytics consent foundations, Campaign Classic execution.</span><a href="https://prathistgowda.github.io/altumind-launch-analytics-consent-proof/">Altumind flagship →</a></li>
+    </ol>
+  </section>
+
   <section id="expertise" class="section split" aria-labelledby="expertise-title">
     <div><p class="eyebrow">Expertise matrix</p><h2 id="expertise-title">AEP is the foundation.<br>AJO acts.<br>CJA proves.</h2><p class="muted">Implementation lens: BRD → data model → identity → ingestion → segments → journeys → measurement → rollout evidence.</p></div>
     <div class="matrix">
-      <article><h3>AJO</h3><p>Event/audience journeys, waits, re-entrance, conditions, custom actions, Offer Decisioning, fragments/Handlebars, consent, suppression, fatigue, publish evidence.</p></article>
-      <article><h3>AEP / Real-Time CDP</h3><p>XDM schemas, identity namespaces/graph, merge policy, Real-Time Customer Profile, streaming/batch ingestion, Web SDK/datastreams, audiences, destinations, DULE.</p></article>
-      <article><h3>CJA</h3><p>Connections, data views, segments, calculated metrics, derived fields, fallout/waterfall, attribution, suppression proof, reconciliation.</p></article>
-      <article><h3>Adobe Analytics / Launch / Campaign Classic</h3><p>Analysis Workspace, event tracking, A/B and multivariate testing, data layer, rules/extensions, ACC v7 workflows, delivery templates, typology rules.</p></article>
-      <article><h3>Production readiness</h3><p>Idempotency, retry classification, fallback, endpoint capacity, ugly-data testing, observability identifiers, publish/hold decisions.</p></article>
+      <article><h3>Adobe Journey Optimizer</h3><p>Event/audience-qualification/orchestrated journeys and campaigns across email, SMS, push, in-app, web, code-based, direct mail and WhatsApp; waits, re-entrance vs deduplication vs frequency capping, custom actions, Offer Decisioning, fragments/Handlebars, consent/suppression at send, Test Mode/Dry Run publish evidence; AJO B2B Edition account journeys.</p></article>
+      <article><h3>AEP / Real-Time CDP</h3><p>XDM schemas, identity namespaces/graph, merge policies, Real-Time Customer Profile, streaming/batch ingestion, audiences and activation, destinations, consent/DULE governance, Query Service/Data Distiller with Databricks.</p></article>
+      <article><h3>Customer Journey Analytics</h3><p>Connections, Data Views, segments, calculated metrics, derived fields, fallout/flow/cohort, attribution, person-based waterfall reconciliation.</p></article>
+      <article><h3>Collection</h3><p>Adobe Tags (Launch), Web SDK, datastreams, data layer design, Adobe Analytics Analysis Workspace.</p></article>
+      <article><h3>Campaign &amp; migration</h3><p>Campaign Classic workflows/typology, SFMC native and AJO-connected sendoff migration, JavaScript/App Builder extensions.</p></article>
+      <article><h3>Production readiness</h3><p>Idempotency, timeout-after-accept, retry classification, fallback, capacity, ugly-data testing, observability, publish/hold decisions.</p></article>
     </div>
   </section>
 
   <section id="writing" class="section" aria-labelledby="writing-title">
     <div class="writing-card glass-card">
       <div><p class="eyebrow">Writing · The Identity Graph</p><h2 id="writing-title">Difficult AEP, AJO &amp; CJA problems.</h2><p>Identity, merge policy, consent, destinations, journey failures, agentic governance, and trusted measurement — expert field notes, synthetic examples only.</p></div>
-      <div class="links">
-        <a href="https://prathist.substack.com/">Substack newsletter ↗</a>
-        <a href="https://medium.com/@prathist">Medium ↗</a>
-        <a href="https://www.linkedin.com/in/prathist">LinkedIn ↗</a>
+      <div class="writing-list">
+        <a href="https://medium.com/@prathist/your-ajo-journey-sends-through-sfmc-moving-the-sendoff-native-is-the-real-migration-51d018bd5c8e"><strong>Your AJO Journey Sends Through SFMC</strong><span>Moving the sendoff native is the real migration — consent and suppression move first, canvas last.</span></a>
+        <a href="https://prathist.substack.com/"><strong>Consent Changed. The Journey Didn’t</strong><span>Guardrails for journeys when permission changes mid-wait — The Identity Graph, Issue 2.</span></a>
+        <a href="https://medium.com/@prathist"><strong>AJO production failure modes on Medium</strong><span>Identity, consent, decisioning and measurement field notes, synthetic examples only.</span></a>
+        <p class="writing-links"><a href="https://prathist.substack.com/">Substack ↗</a> · <a href="https://medium.com/@prathist">Medium ↗</a> · <a href="https://www.linkedin.com/in/prathist">LinkedIn ↗</a></p>
       </div>
     </div>
   </section>
@@ -363,7 +413,7 @@
 <footer>
   <p><strong>Prathist Gowda Ashwath Narayana</strong> · Scottsdale, Arizona</p>
   <nav aria-label="Contact links">
-    <a href="https://github.com/prathistgowda">GitHub</a><a href="https://github.com/users/prathistgowda/projects/1">Project board</a><a href="https://www.linkedin.com/in/prathist">LinkedIn</a><a href="https://medium.com/@prathist">Medium</a><a href="https://prathist.substack.com/">Substack</a>
+    <a href="https://github.com/prathistgowda">GitHub</a><a href="https://github.com/users/prathistgowda/projects/1">Project board</a><a href="https://www.linkedin.com/in/prathist">LinkedIn</a><a href="https://medium.com/@prathist">Medium</a><a href="https://prathist.substack.com/">Substack</a><a href="PrathistGowda-Resume.pdf">Resume (PDF)</a>
   </nav>
   <p class="fine">Synthetic examples only. No client code, customer data, confidential implementation details, fake metrics, or claimed Adobe-internal execution. Verify product behavior against current Adobe Experience League documentation and sandbox evidence.</p>
   <p class="fine">© <span id="year">2026</span> Prathist Gowda Ashwath Narayana</p>
