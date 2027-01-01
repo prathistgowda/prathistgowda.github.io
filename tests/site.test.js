@@ -15,16 +15,16 @@ test('portfolio identifies Prathist and expert focus', () => {
 
 test('hero evidence metrics are accurate and specific', () => {
   assert.match(html, /<strong>11<\/strong><span>flagship systems<\/span>/);
-  assert.match(html, /<strong>131<\/strong><span>flagship tests<\/span>/);
+  assert.match(html, /<strong>143<\/strong><span>flagship tests<\/span>/);
   assert.match(html, /<strong>10<\/strong><span>live demos<\/span>/);
   assert.match(html, /CI<\/strong><span>on every repo<\/span>/);
-  assert.match(html, /8 tests · CI/);
+  assert.match(html, /14 tests · CI/);
   assert.match(html, /10 tests · CI/);
   assert.match(html, /13 tests · CI/);
   assert.match(html, /15 tests · CI/);
   assert.match(html, /14 tests · CI/);
-// 14 + 6 + 6 + 10 + 13 + 15 + 15 + 14 + 12 + 12 + 10 = 131 flagship tests across 11 systems / 10 demos
-  assert.match(html, /11 flagship systems · 131 tests · 10 live demos/);
+// 14 + 14 + 14 + 10 + 13 + 15 + 15 + 14 + 12 + 12 + 10 = 143 flagship tests across 11 systems / 10 demos
+  assert.match(html, /11 flagship systems · 143 tests · 10 live demos/);
 });
 
 test('architecture flow is XDM identity consent AJO CJA', () => {
@@ -173,8 +173,8 @@ test('failure lab, synthetic benchmarks, break-it tour, public evidence', () => 
   // benchmark table: verified deterministic counts summing to the hero total
   const bench = html.slice(html.indexOf('id="benchmarks"'), html.indexOf('id="break-it"'));
   const counts = [...bench.matchAll(/<td>(\d+)<\/td>/g)].map((m) => Number(m[1]));
-  assert.deepEqual(counts, [14, 15, 15, 14, 13, 12, 12, 10, 10, 8, 8, 131]);
-  assert.equal(counts.slice(0, 11).reduce((a, b) => a + b, 0), 131);
+  assert.deepEqual(counts, [14, 15, 15, 14, 13, 12, 12, 10, 10, 14, 14, 143]);
+  assert.equal(counts.slice(0, 11).reduce((a, b) => a + b, 0), 143);
   assert.match(bench, /Method:/);
   assert.match(bench, /labelled synthetic fixtures/);
   assert.match(bench, /not production metrics/);
