@@ -27,7 +27,7 @@ test('hero evidence metrics are accurate and specific', () => {
   assert.match(html, /11 flagship systems · 143 tests · 10 live demos/);
 });
 
-test('architecture flow is XDM identity consent AJO CJA', () => {
+test('evidence chain flow is XDM identity consent AJO CJA', () => {
   assert.match(html, /XDM → Identity → Consent → AJO → CJA/);
   for (const label of ['XDM contract', 'Identity graph', 'Consent proof', 'AJO execution', 'CJA proof']) {
     assert.ok(html.includes(label), label);
@@ -95,7 +95,7 @@ test('writing contact certifications and honesty are correct', () => {
   assert.match(html, /AD0-E606/);
   assert.match(html, /AD0-E604/);
   assert.match(html, /PMI Authorized/);
-  assert.match(html, /PMI &amp; LI Authorized/);
+  assert.match(html, /PMI &amp; LL Authorized/); assert.doesNotMatch(html,/PMI &amp; LI Authorized/); assert.match(html,/50K–1M\+.*journey reach/); assert.match(html,/300K\+.*profiles/); assert.doesNotMatch(html,/Architecture decisions|System architecture/);
   assert.match(html, /Adobe Tags \(Launch\)/); assert.match(html, /Campaign &amp; migration/);
   assert.doesNotMatch(html, /testimonial|trusted by|client logos/i);
   // NEC + Sagility are dated case-study flagships inside the explorer, not a separate earlier-work section
@@ -108,7 +108,7 @@ test('writing contact certifications and honesty are correct', () => {
   assert.match(html, /illustrative 300K\+ healthcare-profile scale/);
   assert.match(html, /HIPAA-aware data handling/);
   assert.match(html, /no client, PHI, or confidential details/);
-  assert.match(html, /Rippling ACC → AJO\/AEP Migration · Jan 2021–Jul 2022/); assert.match(html, /Altumind Launch \/ Analytics Consent Proof · Jan 2020–Jan 2021/); assert.match(html, /no AEP\/AJO\/CJA claims for this period/); assert.doesNotMatch(html, /Roche/); assert.match(html, /SFMC-to-native-AJO migration/); assert.match(html, /The Sendoff Was Still in SFMC/);
+  assert.match(html, /Rippling ACC → AJO\/AEP Migration · Jan 2021–Jul 2022/); assert.match(html, /Altumind Launch \/ Analytics Consent Proof · Jan 2020–Jan 2021/); assert.match(html, /no AEP\/AJO\/CJA claims for this period/); assert.doesNotMatch(html, /Roche/); assert.match(html, /SFMC-to-AJO\/AEP migration/); assert.match(html, /The Sendoff Was Still in SFMC/);
   assert.match(html, /simulators themselves were not used in those projects; no client data\/official endorsement/);
 });
 
