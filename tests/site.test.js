@@ -15,16 +15,16 @@ test('portfolio identifies Prathist and expert focus', () => {
 
 test('hero evidence metrics are accurate and specific', () => {
   assert.match(html, /<strong>11<\/strong><span>flagship systems<\/span>/);
-  assert.match(html, /<strong>127<\/strong><span>flagship tests<\/span>/);
+  assert.match(html, /<strong>131<\/strong><span>flagship tests<\/span>/);
   assert.match(html, /<strong>10<\/strong><span>live demos<\/span>/);
   assert.match(html, /CI<\/strong><span>on every repo<\/span>/);
-  assert.match(html, /6 tests · CI/);
+  assert.match(html, /8 tests · CI/);
   assert.match(html, /10 tests · CI/);
   assert.match(html, /13 tests · CI/);
   assert.match(html, /15 tests · CI/);
   assert.match(html, /14 tests · CI/);
-// 14 + 6 + 6 + 10 + 13 + 15 + 15 + 14 + 12 + 12 + 10 = 127 flagship tests across 11 systems / 10 demos
-  assert.match(html, /11 flagship systems · 127 tests · 10 live demos/);
+// 14 + 6 + 6 + 10 + 13 + 15 + 15 + 14 + 12 + 12 + 10 = 131 flagship tests across 11 systems / 10 demos
+  assert.match(html, /11 flagship systems · 131 tests · 10 live demos/);
 });
 
 test('architecture flow is XDM identity consent AJO CJA', () => {
@@ -156,7 +156,7 @@ test('modern accessible responsive design has no external dependencies', () => {
 });
 
 test('best-in-field additions: resume, channels, decisions, experience, writing', () => {
-  assert.ok((html.match(/download="PrathistGowda-Resume\.pdf"/g) || []).length >= 3); assert.match(html, /data:application\/pdf;base64,/);
+  assert.ok((html.match(/download="PrathistGowda-Resume\.pdf"/g) || []).length >= 3); assert.ok(!/data:application\/pdf;base64,/.test(html)); assert.ok((html.match(/href="PrathistGowda-Resume\.pdf"/g) || []).length >= 3);
   assert.ok(fs.existsSync(path.join(root, 'PrathistGowda-Resume.pdf')));
   for (const s of ['60-second path','Email · SMS · Push · In-app · Web · Code-based · Direct mail · WhatsApp','id="decisions"','Consent at send, not entry','Channel coverage','id="experience"','Where the systems','Your AJO Journey Sends Through SFMC','Consent Changed. The Journey Didn’t','AJO B2B Edition','Databricks','Adobe Tags (Launch)','App Builder']) assert.ok(html.includes(s), s);
   assert.doesNotMatch(html, /Campaign Standard|Adobe Target|Senior Software Engineer|initial-days/i);

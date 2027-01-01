@@ -1,4 +1,3 @@
-document.getElementById('year').textContent = new Date().getFullYear();
 
 const filters = [...document.querySelectorAll('.filter')];
 const cards = [...document.querySelectorAll('.project-card')];
